@@ -43,3 +43,11 @@ test('dev server survives a null-byte path and binds loopback by default', async
     assert.equal(await get('/arcade.html'), 200);
   } finally { child.kill(); }
 });
+
+test('Candy Drop: input is case-insensitive, catch test is swept, canvas box is pinned', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.ok(/keys\[\(e\.key \|\| ''\)\.toLowerCase\(\)\] = true/.test(html), 'keydown normalised');
+  assert.ok(/keys\['arrowleft'\]/.test(html) && /keys\['arrowright'\]/.test(html));
+  assert.ok(/prevY < catchY \+ 34/.test(html), 'swept catch band');
+  assert.ok(/canvas\.style\.height = H \+ 'px'/.test(html), 'CSS height pinned to innerHeight');
+});

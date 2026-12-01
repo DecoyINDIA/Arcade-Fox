@@ -21,6 +21,7 @@
     display: block;
     width: 100vw;
     height: 100vh;
+    height: 100dvh;
     cursor: none;
   }
   #legacy-nav { position: fixed; top: 82px; left: 14px; right: 14px; z-index: 5; display: flex; justify-content: space-between; pointer-events: none; gap: 8px; }
@@ -58,6 +59,9 @@ function resize() {
   H = window.innerHeight;
   canvas.width = W * DPR;
   canvas.height = H * DPR;
+  // Pin the CSS box to the same measurement as the bitmap so iOS toolbar/100vh differences can't stretch it.
+  canvas.style.width = W + 'px';
+  canvas.style.height = H + 'px';
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
 }
 window.addEventListener('resize', resize);
@@ -158,10 +162,10 @@ window.addEventListener('keydown', e => {
   if (e.target.closest('button,a') && (e.key === ' ' || e.key === 'Enter')) return;
   if (['ArrowLeft', 'ArrowRight', ' ', 'Enter', 'Escape', 'p', 'P'].includes(e.key)) e.preventDefault();
   if (e.key === 'Escape' || e.key.toLowerCase() === 'p') { if (!e.repeat) setPaused(!paused); return; }
-  keys[e.key] = true;
+  keys[(e.key || '').toLowerCase()] = true;
   if ((e.key === ' ' || e.key === 'Enter') && state !== STATE.PLAYING && !e.repeat) startGame();
 });
-window.addEventListener('keyup', e => keys[e.key] = false);
+window.addEventListener('keyup', e => { keys[(e.key || '').toLowerCase()] = false; });
 function setPaused(value) {
   if (state !== STATE.PLAYING) return;
   paused = value; keys = {};
@@ -250,8 +254,8 @@ function popup(x, y, text, color, big) {
 function update(dt) {
   if (paused) return;
   // player follows pointer / keys
-  if (keys['ArrowLeft'] || keys['a']) player.targetX -= 560 * dt;
-  if (keys['ArrowRight'] || keys['d']) player.targetX += 560 * dt;
+  if (keys['arrowleft'] || keys['a']) player.targetX -= 560 * dt;
+  if (keys['arrowright'] || keys['d']) player.targetX += 560 * dt;
   player.targetX = Math.max(player.w / 2, Math.min(W - player.w / 2, player.targetX));
   const dx = player.targetX - player.x;
   player.x += dx * Math.min(1, dt * 14);
@@ -279,13 +283,15 @@ function update(dt) {
   const catchY = H - 64;
   for (let i = items.length - 1; i >= 0; i--) {
     const it = items[i];
+    const prevY = it.y;
     it.y += it.vy * dt * (frenzy > 0 && it.type === 'candy' ? 1.15 : 1);
     it.phase += dt * 3;
     it.rot += it.vrot * dt;
     if (cfg.drift) it.x += Math.sin(it.phase) * cfg.drift * dt;
 
     // caught?
-    if (it.y > catchY - 6 && it.y < catchY + 34 &&
+    // Swept test: the item counts if its path this frame overlapped the catch band (no tunneling at low fps).
+    if (it.y > catchY - 6 && prevY < catchY + 34 &&
         Math.abs(it.x - player.x) < player.w / 2 + it.r * 0.7) {
       items.splice(i, 1);
       onCatch(it);
