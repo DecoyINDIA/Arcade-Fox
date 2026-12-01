@@ -996,7 +996,7 @@
         const badgeColor = game.color || 'var(--accent-pink)';
         card.innerHTML = `
           <div class="card-thumb">
-            <img src="${game.id === 'candy-drop' ? 'assets/art/sunset-sprint.svg' : `assets/art/${game.id}.svg`}" alt="${game.title} artwork" loading="lazy">
+            <img src="${`assets/art/${game.id}.svg`}" alt="${game.title} artwork" loading="lazy">
           </div>
           <div class="card-content">
             <div class="card-meta">

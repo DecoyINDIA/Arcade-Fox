@@ -132,7 +132,7 @@
           if (input.pressed('upgrade')) upgrade();
           if (input.pressed('sell')) sell();
           if (input.pressed('wave')) launch();
-          if (!active && intermission >= 0) { intermission -= dt; if (intermission <= 0) launch(); }
+          if (!active && intermission >= 0) { intermission -= dt; if (intermission <= 0) { launch(); if (!active) intermission = 4; } }
           if (active && pending > 0) {
             spawnTimer -= dt;
             if (spawnTimer <= 0) { spawn(); spawnTimer = Math.max(0.49, 0.95 - wave * 0.04); }

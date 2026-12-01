@@ -43,7 +43,10 @@
         for (const i of room().walls) solution[i] = -1;
         for (const [i, type] of room().mirrors) solution[i] = type;
         board = solution.map(v => v > 0 && api.random() < .5 ? 3 - v : v);
-        if (trace().solved) board[room().route[0]] = 3 - board[room().route[0]];
+        for (let i = 0; trace().solved && i < room().route.length; i++) {
+          const m = room().route[i];
+          if (board[m] > 0) board[m] = 3 - board[m];
+        }
         initial = board.slice(); history = []; selected = room().route[0]; moves = 0; penalty = 0; transition = 0;
       }
       function turn() {

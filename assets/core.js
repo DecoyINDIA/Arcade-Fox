@@ -1,4 +1,20 @@
 /* Shared, dependency-free data and persistence. Also importable by Node tests. */
+/* Canvas roundRect polyfill (Safari <16, Firefox <112). */
+if (typeof CanvasRenderingContext2D !== 'undefined' && CanvasRenderingContext2D.prototype && !CanvasRenderingContext2D.prototype.roundRect) {
+  CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+    const radii = Array.isArray(r) ? r : [r || 0];
+    let rad = Math.max(0, Number(radii[0]) || 0);
+    if (w < 0) { x += w; w = -w; }
+    if (h < 0) { y += h; h = -h; }
+    rad = Math.min(rad, w / 2, h / 2);
+    this.moveTo(x + rad, y);
+    this.arcTo(x + w, y, x + w, y + h, rad);
+    this.arcTo(x + w, y + h, x, y + h, rad);
+    this.arcTo(x, y + h, x, y, rad);
+    this.arcTo(x, y, x + w, y, rad);
+    this.closePath();
+  };
+}
 (function (root, factory) {
   'use strict';
   const core = factory();

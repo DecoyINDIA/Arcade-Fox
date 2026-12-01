@@ -22,7 +22,7 @@ for (const g of CATALOG) {
       controls: [
         { id: 'move', label: 'Mouse / Touch / Arrows', keys: ['ArrowLeft', 'ArrowRight'] }
       ],
-      medals: [50, 150, 300]
+      medals: [1000, 3000, 6000]
     };
     continue;
   }
