@@ -1,0 +1,36 @@
+plugins { id 'com.android.application' }
+def repoRoot = rootProject.projectDir.parentFile
+def generatedAssets = layout.buildDirectory.dir('generated/arcadeAssets')
+android {
+    namespace 'com.xolver.candyarcade'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.xolver.candyarcade'
+        minSdk 23
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0-dev.1'
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+    }
+    buildFeatures { buildConfig true }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    sourceSets { main { assets.srcDir generatedAssets.get().asFile } }
+}
+tasks.register('prepareArcadeAssets', Exec) {
+    workingDir repoRoot
+    commandLine 'node', 'scripts/prepare-android-assets.cjs'
+    inputs.files(fileTree(repoRoot) {
+        include 'arcade.html', 'index.html', 'assets/**', 'games/**', 'scripts/prepare-android-assets.cjs'
+    })
+    outputs.dir generatedAssets
+}
+tasks.named('preBuild') { dependsOn 'prepareArcadeAssets' }
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+    androidTestImplementation 'androidx.test:core:1.6.1'
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+}
