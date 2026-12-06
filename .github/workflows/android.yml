@@ -9,6 +9,7 @@ on:
       - 'arcade.html'
       - 'scripts/prepare-android-assets.cjs'
       - 'tests/android-assets.test.cjs'
+      - 'scripts/verify-android-artifacts.py'
       - '.github/workflows/android.yml'
   pull_request:
     paths:
@@ -18,13 +19,14 @@ on:
       - 'index.html'
       - 'arcade.html'
       - 'scripts/prepare-android-assets.cjs'
+      - 'scripts/verify-android-artifacts.py'
       - '.github/workflows/android.yml'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   android:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -38,14 +40,33 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.11.1'
-      - name: Install Android platform
-        run: sdkmanager "platforms;android-36"
+      - name: Set up Android SDK tools
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;35.0.0'
+          log-accepted-android-sdk-licenses: false
+      - name: Verify Android toolchain
+        run: |
+          sdkmanager --version
+          adb version
+          test -d "$ANDROID_HOME/platforms/android-36"
       - name: Validate real offline assets
         run: |
           node --test tests/android-assets.test.cjs
           node scripts/prepare-android-assets.cjs
       - name: Build APK and unsigned AAB
         run: gradle -p android :app:assembleDebug :app:bundleRelease
+      - name: Verify installed payload in APK and AAB
+        run: python3 scripts/verify-android-artifacts.py
+      - name: Save compiled artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: candy-arcade-build
+          path: |
+            android/app/build/outputs/apk/debug/*.apk
+            android/app/build/outputs/bundle/release/*.aab
+            android/app/build/generated/arcadeAssets/catalog.json
+          if-no-files-found: error
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -59,15 +80,19 @@ jobs:
           arch: x86_64
           profile: pixel_2
           disable-animations: true
-          script: adb shell svc wifi disable && adb shell svc data disable && gradle -p android :app:connectedDebugAndroidTest
+          script: |
+            adb shell svc wifi disable
+            adb shell svc data disable
+            adb shell settings put global airplane_mode_on 1
+            adb shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state true
+            gradle -p android :app:connectedDebugAndroidTest
+          emulator-boot-timeout: 600
       - name: Preserve build outputs and evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: candy-arcade-android
           path: |
-            android/app/build/outputs/apk/debug/*.apk
-            android/app/build/outputs/bundle/release/*.aab
             android/app/build/outputs/androidTest-results/
             android/app/build/reports/androidTests/
             android/app/build/generated/arcadeAssets/catalog.json
