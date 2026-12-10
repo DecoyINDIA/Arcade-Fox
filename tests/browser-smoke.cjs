@@ -209,7 +209,7 @@ async function endAndReplay(page, slug) {
   assert.ok(ended.result && Number.isFinite(ended.score) && ended.score >= 0, 'Result must contain a finite score');
   assert.ok(await page.locator('.result-total').isVisible(), 'Result screen must be visible');
   const snapshot = await inspect(page); await step(page, 10); assert.deepEqual(await inspect(page), snapshot, 'Ended games must stop simulating');
-  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('candy-arcade-v1')));
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('arcade-fox-v1')));
   assert.ok(saved.games[slug].completed >= 1, 'A completed run must persist');
   assert.ok(saved.games[slug].best >= ended.score, 'Personal best must include the completed score');
   await page.getByRole('button', { name: /Play again/ }).click();
@@ -404,7 +404,7 @@ async function main() {
     assert.equal(await page.evaluate(() => document.body.classList.contains('phone-play')), false, 'Back leaves full-screen play');
     assert.match(page.url(), /sunset-sprint/, 'Back must not leave the game page');
     await page.getByRole('button', { name: 'Vibration: On', exact: true }).tap();
-    assert.equal(JSON.parse(await page.evaluate(() => localStorage.getItem('candy-arcade-v1'))).haptics, false, 'The vibration choice is saved');
+    assert.equal(JSON.parse(await page.evaluate(() => localStorage.getItem('arcade-fox-v1'))).haptics, false, 'The vibration choice is saved');
     await page.getByRole('button', { name: /Keep playing/ }).tap(); await assertPhase(page, 'playing');
     assert.equal(await page.evaluate(() => document.body.classList.contains('phone-play')), true);
     const before = await page.evaluate(() => window.__buzz.length);
@@ -433,7 +433,7 @@ async function main() {
     assert.deepEqual(await page.evaluate(() => window.__arcade.held()), ['right'], 'A full tilt steers right');
     await orient(10, 2); await step(page);
     assert.deepEqual(await page.evaluate(() => window.__arcade.held()), []);
-    const saved = JSON.parse(await page.evaluate(() => localStorage.getItem('candy-arcade-v1')));
+    const saved = JSON.parse(await page.evaluate(() => localStorage.getItem('arcade-fox-v1')));
     assert.deepEqual(saved.tilt, ['sunset-sprint'], 'Tilt is remembered per game');
   });
 
@@ -540,7 +540,7 @@ async function main() {
     const bank = page.locator('[data-pad-control="finish"]'); await bank.tap(); await step(page);
     await assertPhase(page, 'ended'); const result = await state(page);
     await page.reload({ waitUntil: 'load' });
-    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('candy-arcade-v1')).games['merge-lab']);
+    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('arcade-fox-v1')).games['merge-lab']);
     assert.ok(saved.best >= result.score && saved.completed >= 1, 'The banked result must survive a reload');
   });
 

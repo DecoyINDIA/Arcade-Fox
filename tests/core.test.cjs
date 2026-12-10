@@ -7,7 +7,7 @@ const Core = require('../assets/core.js');
 function memoryAdapter(initial = null) {
   let value = initial;
   return {
-    getItem(key) { assert.equal(key, Core.STORAGE_KEY); return value; },
+    getItem(key) { if (key === 'candy-arcade-v1') return null; assert.equal(key, Core.STORAGE_KEY); return value; },
     setItem(key, next) { assert.equal(key, Core.STORAGE_KEY); value = next; },
     raw() { return value; }
   };
@@ -93,6 +93,15 @@ test('storage preserves high scores and separates classic from each daily record
   assert.deepEqual(record.daily, { day: '2026-11-16', best: 50, medals: 0 });
   assert.equal(Core.storage(adapter).read().games.starfall.best, 260, 'a new session must read the saved result');
   assert.equal(JSON.parse(adapter.raw()).last, 'starfall');
+});
+
+test('saves made under the old Candy Arcade name carry over to Arcade Fox', () => {
+  const saved = {}, adapter = { getItem(key) { return saved[key] || null; }, setItem(key, next) { saved[key] = next; } };
+  saved['candy-arcade-v1'] = JSON.stringify({ games: { starfall: { best: 410, medals: 2, plays: 3, completed: 1, daily: null } } });
+  const store = Core.storage(adapter);
+  assert.equal(store.read().games.starfall.best, 410, 'the old save must be read');
+  store.change(() => {});
+  assert.equal(JSON.parse(saved[Core.STORAGE_KEY]).games.starfall.best, 410, 'the next write goes to the new key');
 });
 
 test('denied browser storage falls back to useful in-memory records', () => {

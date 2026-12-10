@@ -1,4 +1,4 @@
-package com.decoyindia.candyarcade
+package com.decoyindia.arcadefox
 
 import android.content.Intent
 import android.os.SystemClock
@@ -61,7 +61,7 @@ class AllGamesTest(private val id: String, private val entry: String) {
                     assertTrue("$id ended on its own before every attempt to leave", attempt < 3)
                     scenario.js("__arcade.start('classic'); __arcade.step(0.1); 0")
                 }
-                val recorded = scenario.js("JSON.parse(localStorage.getItem('candy-arcade-v1')).games['$id'].plays >= 1")
+                val recorded = scenario.js("JSON.parse(localStorage.getItem('arcade-fox-v1')).games['$id'].plays >= 1")
                 assertEquals("$id run recorded in storage", "true", recorded)
             }
             scenario.onActivity { assertEquals("$id JavaScript errors", emptyList<String>(), it.consoleErrors.toList()) }

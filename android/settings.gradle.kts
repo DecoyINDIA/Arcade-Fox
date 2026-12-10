@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "CandyArcade"
+rootProject.name = "ArcadeFox"
 include(":app")

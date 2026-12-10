@@ -1,8 +1,8 @@
-package com.decoyindia.candyarcade
+package com.decoyindia.arcadefox
 
-import com.decoyindia.candyarcade.LinkPolicy.Target.BLOCKED
-import com.decoyindia.candyarcade.LinkPolicy.Target.BUNDLED
-import com.decoyindia.candyarcade.LinkPolicy.Target.EXTERNAL
+import com.decoyindia.arcadefox.LinkPolicy.Target.BLOCKED
+import com.decoyindia.arcadefox.LinkPolicy.Target.BUNDLED
+import com.decoyindia.arcadefox.LinkPolicy.Target.EXTERNAL
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

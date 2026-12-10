@@ -2,6 +2,21 @@
 
 Running log for whoever picks this up next. Newest session first.
 
+## 2026-12-11: renamed to Arcade Fox
+
+### Asked
+The final name is **Arcade Fox**; rebrand everything.
+
+### Done
+- Every name for the product (Candy Arcade, Arcade Run, Arcade Universe) is now Arcade Fox: hub and game pages, wordmark, portal, README and docs, brand SVGs (banner renamed to `arcade-fox-banner.svg`), generators, tests, `package.json`.
+- Android: app name, theme, Gradle project and Kotlin package are Arcade Fox; `applicationId` is now `com.decoyindia.arcadefox`.
+- Saves: the key is `arcade-fox-v1`; old `candy-arcade-v1` saves are read when no new save exists, so web players keep their progress (unit-tested).
+- Unchanged on purpose: the game **Candy Drop**; the GitHub repo/Pages URL `candy-drop`; the signing key alias `candy-arcade-website` (lives in the local keystore); historical names in the entries below.
+
+### Next
+- The new `applicationId` installs beside v1.0.0 instead of upgrading it, and Android saves don't carry over. Ship the next APK as Arcade Fox and update the Xolver listing.
+- Renaming the GitHub repo and this folder is a manual step if wanted (Pages URLs in README would change).
+
 ## 2026-12-10 (evening): published
 
 ### Asked
@@ -11,7 +26,7 @@ Push, and publish on Xolver like the other apps.
 - Pushed `main`: GitHub Pages now serves phone play (checked live).
 - **Android release `v1.0.0`** on [GitHub Releases](https://github.com/DecoyINDIA/candy-drop/releases/tag/v1.0.0): `CandyArcade-1.0.0-android-universal-signed.apk` (2.5 MB, 100 games bundled) + `SHA256SUMS`. Signed APK installed and played on the API 36 emulator.
 - **Signing**: the release build signs with `android/.signing/website.p12` (password in `website.password`), same pattern as Orihon. Both are git-ignored and exist only on this PC.
-- **Xolver Apps** (`DecoyINDIA/xolver.com` `main`): Candy Arcade is now "Download available" for Android + Web, with Get (APK) and "Play in browser" side by side, and a store icon. Deployed to Hostinger and checked live at https://xolver.in/products/candy-arcade/.
+- **Xolver Apps** (`DecoyINDIA/xolver.com` `main`): Arcade Fox is now "Download available" for Android + Web, with Get (APK) and "Play in browser" side by side, and a store icon. Deployed to Hostinger and checked live at https://xolver.in/products/arcade-fox/.
 - **CI fixes**: the Android job failed at SDK setup (`setup-android` default installs the retired `tools` package), and the browser job failed on Balance Box because Chromium's `(pointer: coarse)` read false after earlier touch tests, so the test clicked instead of tapping. Both fixed.
 
 ### Decisions and why

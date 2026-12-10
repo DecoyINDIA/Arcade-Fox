@@ -6,7 +6,7 @@ const { GifWriter } = require('./gif-encoder.cjs');
 
 /**
  * Builds the Animated Arcade Cabinet Hero (SVG + GIF),
- * the Main Candy Arcade Banner (SVG + GIF),
+ * the Main Arcade Fox Banner (SVG + GIF),
  * and the 1280x640 Social Preview Card (SVG).
  */
 
@@ -152,7 +152,7 @@ function buildArcadeCabinetSvg() {
     <!-- Marquee Acrylic Backlit Sign -->
     <rect x="184" y="62" width="272" height="42" rx="4" fill="#150826"/>
     <g class="marquee-glow">
-      <text x="320" y="86" font-family="'Impact', 'Arial Black', sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#ffffff" letter-spacing="3" stroke="#ff0077" stroke-width="1.2">★ CANDY ARCADE ★</text>
+      <text x="320" y="86" font-family="'Impact', 'Arial Black', sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#ffffff" letter-spacing="3" stroke="#ff0077" stroke-width="1.2">★ ARCADE FOX ★</text>
       <text x="320" y="99" font-family="'Courier New', monospace" font-size="8.5" font-weight="900" text-anchor="middle" fill="#00f0ff" letter-spacing="2">100 GAMES • ZERO DEPS • 60 FPS</text>
     </g>
 
@@ -265,7 +265,7 @@ function buildArcadeCabinetSvg() {
 }
 
 // 2. MAIN HERO BANNER (SVG with dynamic pulsing neon glow and mascots)
-function buildCandyArcadeBannerSvg() {
+function buildArcadeFoxBannerSvg() {
   const defs = getCommonDefs();
   const ninjaSvg = renderSpriteToSvg(ninjaSprite, 54, 72, 4.2);
   const hopperSvg = renderSpriteToSvg(hopperSprite, 770, 72, 4.2);
@@ -353,8 +353,8 @@ function buildCandyArcadeBannerSvg() {
   <!-- Giant Glowing Neon Title -->
   <g class="neon-title" transform="translate(480, 138)">
     <!-- Cyan glow tube shadow -->
-    <text x="0" y="0" font-family="'Impact', 'Arial Black', sans-serif" font-size="78" font-weight="900" text-anchor="middle" fill="#ff0077" letter-spacing="6">CANDY ARCADE</text>
-    <text x="0" y="0" font-family="'Impact', 'Arial Black', sans-serif" font-size="78" font-weight="900" text-anchor="middle" fill="url(#neon-text-candy)" letter-spacing="6" stroke="#ffffff" stroke-width="1.5">CANDY ARCADE</text>
+    <text x="0" y="0" font-family="'Impact', 'Arial Black', sans-serif" font-size="78" font-weight="900" text-anchor="middle" fill="#ff0077" letter-spacing="6">ARCADE FOX</text>
+    <text x="0" y="0" font-family="'Impact', 'Arial Black', sans-serif" font-size="78" font-weight="900" text-anchor="middle" fill="url(#neon-text-candy)" letter-spacing="6" stroke="#ffffff" stroke-width="1.5">ARCADE FOX</text>
   </g>
 
   <!-- Subtitle Tagline Pill -->
@@ -445,8 +445,8 @@ function buildSocialPreviewSvg() {
 
   <!-- Giant Brand Title -->
   <g transform="translate(640, 205)" filter="url(#glow-magenta)">
-    <text x="0" y="0" font-family="'Impact', 'Arial Black', sans-serif" font-size="108" font-weight="900" text-anchor="middle" fill="#ff0077" letter-spacing="8">CANDY ARCADE</text>
-    <text x="0" y="0" font-family="'Impact', 'Arial Black', sans-serif" font-size="108" font-weight="900" text-anchor="middle" fill="url(#neon-text-candy)" letter-spacing="8" stroke="#ffffff" stroke-width="2">CANDY ARCADE</text>
+    <text x="0" y="0" font-family="'Impact', 'Arial Black', sans-serif" font-size="108" font-weight="900" text-anchor="middle" fill="#ff0077" letter-spacing="8">ARCADE FOX</text>
+    <text x="0" y="0" font-family="'Impact', 'Arial Black', sans-serif" font-size="108" font-weight="900" text-anchor="middle" fill="url(#neon-text-candy)" letter-spacing="8" stroke="#ffffff" stroke-width="2">ARCADE FOX</text>
   </g>
 
   <!-- Tagline Pill -->
@@ -646,7 +646,7 @@ function generateArcadeCabinetGif() {
 
 module.exports = {
   buildArcadeCabinetSvg,
-  buildCandyArcadeBannerSvg,
+  buildArcadeFoxBannerSvg,
   buildSocialPreviewSvg,
   generateArcadeCabinetGif
 };

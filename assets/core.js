@@ -1325,7 +1325,9 @@ if (typeof CanvasRenderingContext2D !== 'undefined' && CanvasRenderingContext2D.
       "tag": "The one that started it"
     }
   ];
-  const STORAGE_KEY = 'candy-arcade-v1';
+  const STORAGE_KEY = 'arcade-fox-v1';
+  // Saves made before the rename to Arcade Fox; read once so progress carries over.
+  const LEGACY_STORAGE_KEY = 'candy-arcade-v1';
   function hash(text) {
     let value = 2166136261;
     for (let i = 0; i < text.length; i++) value = Math.imul(value ^ text.charCodeAt(i), 16777619);
@@ -1418,7 +1420,7 @@ if (typeof CanvasRenderingContext2D !== 'undefined' && CanvasRenderingContext2D.
     function read() {
       if (!available) return sanitize(memory);
       let raw;
-      try { raw = adapter.getItem(STORAGE_KEY); }
+      try { raw = adapter.getItem(STORAGE_KEY) || adapter.getItem(LEGACY_STORAGE_KEY); }
       catch (_) { available = false; return sanitize(memory); }
       if (raw) {
         try { memory = sanitize(JSON.parse(raw)); }

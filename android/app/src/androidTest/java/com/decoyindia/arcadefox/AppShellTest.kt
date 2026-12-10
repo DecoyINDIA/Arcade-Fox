@@ -1,4 +1,4 @@
-package com.decoyindia.candyarcade
+package com.decoyindia.arcadefox
 
 import android.content.Intent
 import androidx.test.core.app.ActivityScenario

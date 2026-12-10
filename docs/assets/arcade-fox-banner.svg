@@ -932,8 +932,8 @@
   <!-- Giant Glowing Neon Title -->
   <g class="neon-title" transform="translate(480, 138)">
     <!-- Cyan glow tube shadow -->
-    <text x="0" y="0" font-family="'Impact', 'Arial Black', sans-serif" font-size="78" font-weight="900" text-anchor="middle" fill="#ff0077" letter-spacing="6">CANDY ARCADE</text>
-    <text x="0" y="0" font-family="'Impact', 'Arial Black', sans-serif" font-size="78" font-weight="900" text-anchor="middle" fill="url(#neon-text-candy)" letter-spacing="6" stroke="#ffffff" stroke-width="1.5">CANDY ARCADE</text>
+    <text x="0" y="0" font-family="'Impact', 'Arial Black', sans-serif" font-size="78" font-weight="900" text-anchor="middle" fill="#ff0077" letter-spacing="6">ARCADE FOX</text>
+    <text x="0" y="0" font-family="'Impact', 'Arial Black', sans-serif" font-size="78" font-weight="900" text-anchor="middle" fill="url(#neon-text-candy)" letter-spacing="6" stroke="#ffffff" stroke-width="1.5">ARCADE FOX</text>
   </g>
 
   <!-- Subtitle Tagline Pill -->

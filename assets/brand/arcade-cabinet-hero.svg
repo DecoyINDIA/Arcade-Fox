@@ -151,7 +151,7 @@
     <!-- Marquee Acrylic Backlit Sign -->
     <rect x="184" y="62" width="272" height="42" rx="4" fill="#150826"/>
     <g class="marquee-glow">
-      <text x="320" y="86" font-family="'Impact', 'Arial Black', sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#ffffff" letter-spacing="3" stroke="#ff0077" stroke-width="1.2">★ CANDY ARCADE ★</text>
+      <text x="320" y="86" font-family="'Impact', 'Arial Black', sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#ffffff" letter-spacing="3" stroke="#ff0077" stroke-width="1.2">★ ARCADE FOX ★</text>
       <text x="320" y="99" font-family="'Courier New', monospace" font-size="8.5" font-weight="900" text-anchor="middle" fill="#00f0ff" letter-spacing="2">100 GAMES • ZERO DEPS • 60 FPS</text>
     </g>
 

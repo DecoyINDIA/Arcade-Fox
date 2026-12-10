@@ -108,11 +108,11 @@
   <!-- Header Banner -->
   <g transform="translate(480, 52)">
     <rect x="-240" y="-18" width="480" height="36" rx="18" fill="#0d101e" stroke="#ff0077" stroke-width="2"/>
-    <text x="0" y="6" font-family="'Courier New', monospace" font-size="13" font-weight="900" text-anchor="middle" fill="#ff0077" letter-spacing="3">★ ARCADE UNIVERSE ALL-STARS ★</text>
+    <text x="0" y="6" font-family="'Courier New', monospace" font-size="13" font-weight="900" text-anchor="middle" fill="#ff0077" letter-spacing="3">★ ARCADE FOX ALL-STARS ★</text>
   </g>
 
   <text x="480" y="106" font-family="'Impact', 'Arial Black', sans-serif" font-size="34" font-weight="900" text-anchor="middle" fill="#ffffff" letter-spacing="3">
-    THE 8 GENRE MASCOTS OF CANDY ARCADE
+    THE 8 GENRE MASCOTS OF ARCADE FOX
   </text>
   <text x="480" y="125" font-family="'Courier New', monospace" font-size="11" font-weight="bold" text-anchor="middle" fill="#ffe600" letter-spacing="2">
     100 ORIGINAL TITLES • 8 CURATED WINGS • ENDLESS ACTION

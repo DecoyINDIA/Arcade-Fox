@@ -955,8 +955,8 @@
 
   <!-- Giant Brand Title -->
   <g transform="translate(640, 205)" filter="url(#glow-magenta)">
-    <text x="0" y="0" font-family="'Impact', 'Arial Black', sans-serif" font-size="108" font-weight="900" text-anchor="middle" fill="#ff0077" letter-spacing="8">CANDY ARCADE</text>
-    <text x="0" y="0" font-family="'Impact', 'Arial Black', sans-serif" font-size="108" font-weight="900" text-anchor="middle" fill="url(#neon-text-candy)" letter-spacing="8" stroke="#ffffff" stroke-width="2">CANDY ARCADE</text>
+    <text x="0" y="0" font-family="'Impact', 'Arial Black', sans-serif" font-size="108" font-weight="900" text-anchor="middle" fill="#ff0077" letter-spacing="8">ARCADE FOX</text>
+    <text x="0" y="0" font-family="'Impact', 'Arial Black', sans-serif" font-size="108" font-weight="900" text-anchor="middle" fill="url(#neon-text-candy)" letter-spacing="8" stroke="#ffffff" stroke-width="2">ARCADE FOX</text>
   </g>
 
   <!-- Tagline Pill -->

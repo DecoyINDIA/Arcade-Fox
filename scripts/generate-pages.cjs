@@ -14,7 +14,7 @@ for (const game of CATALOG.filter(g => g.id !== 'candy-drop')) {
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#101219">
   <meta name="description" content="Play ${game.title} in your browser. ${game.hook} Free, instant, with keyboard and touch controls.">
-  <title>${game.title} — Candy Arcade</title>
+  <title>${game.title} — Arcade Fox</title>
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/arcade.css">
   <script src="../../assets/core.js" defer></script>
@@ -24,7 +24,7 @@ for (const game of CATALOG.filter(g => g.id !== 'candy-drop')) {
 <body class="game-page">
   <a class="skip-link" href="#instructions">Skip to instructions</a>
   <header class="site-header">
-    <a class="brand" href="../../arcade.html" aria-label="Candy Arcade home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>CANDY<em>ARCADE</em></a>
+    <a class="brand" href="../../arcade.html" aria-label="Arcade Fox home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>ARCADE<em>FOX</em></a>
     <nav class="header-nav" aria-label="Main navigation"><a href="../../arcade.html">All games</a><a href="../../arcade.html#progress">Your progress</a><a href="../../index.html">Candy Drop</a></nav>
   </header>
   <main class="game-main">

@@ -1,4 +1,4 @@
-# Arcade Universe: The Definitive Chronicle & Design Manifesto
+# Arcade Fox: The Definitive Chronicle & Design Manifesto
 
 > *“In an era where loading a static blog post requires downloading forty megabytes of telemetry, tracking beacons, and framework runtimes, we built an entire hundred-game arcade that requires zero megabytes, zero installs, zero accounts, and runs instantly at sixty frames per second anywhere the web breathes.”*
 
@@ -45,12 +45,12 @@
 
 ## 1. The Origin Story: From Candy Drop to 100 Worlds
 
-The Arcade Universe did not begin as an ambitious master plan; it began with a single basket, falling sweets, and a handful of ticking bombs.
+Arcade Fox did not begin as an ambitious master plan; it began with a single basket, falling sweets, and a handful of ticking bombs.
 
 In late 2024, [Candy Drop](../index.html) was born as a celebration of immediate arcade fun: move left, move right, catch the peppermint swirls, avoid the red explosives, and ride an escalating combo multiplier. It possessed no build configuration, no external assets, no analytics trackers, and no monetization barriers. You opened the page, and the game ran immediately at full display refresh rate.
 
 ```
-       🍬 CANDY DROP (Genesis)                ARCADE UNIVERSE (Modern)
+       🍬 CANDY DROP (Genesis)                ARCADE FOX (Modern)
     ┌───────────────────────────┐          ┌───────────────────────────┐
     │  1 Game                   │          │  100 Independent Games    │
     │  1 Mechanic (Catch/Dodge) │  ─────►  │  8 Genre Wings            │
@@ -61,14 +61,14 @@ In late 2024, [Candy Drop](../index.html) was born as a celebration of immediate
 
 Players fell in love with that immediate purity, but they asked a provocative question: *What if the entire web worked like this? What if you had an entire cabinet arcade—racing, tactical puzzles, fighting arenas, sports sims, precision platformers, and turn-based strategy—built on the exact same zero-bloat foundation?*
 
-That question became **Arcade Run** (Candy Arcade). We set out to design 100 completely distinct games, each with:
+That question became **Arcade Fox** (Arcade Fox). We set out to design 100 completely distinct games, each with:
 - Dedicated physical simulation rules and fine-tuned control feel.
 - Custom vector art and vibrant cyber-retro color palettes.
 - Desktop keyboard mastery alongside responsive mobile touch ergonomics.
 - Seeded daily challenges synchronizing players across the globe.
 - Full automated test coverage verifying mathematical determinism and winning sequences.
 
-Today, the Arcade Universe stands as living proof that the open web platform remains the most accessible, durable, and joyful gaming medium ever conceived.
+Today, Arcade Fox stands as living proof that the open web platform remains the most accessible, durable, and joyful gaming medium ever conceived.
 
 ---
 
@@ -199,7 +199,7 @@ When present:
 
 Randomness in game design is a double-edged sword: unseeded randomness makes daily tournaments impossible to compare fairly and renders automated testing flaky.
 
-Arcade Universe enforces strict mathematical determinism:
+Arcade Fox enforces strict mathematical determinism:
 
 ```
 Seed Text / Int ──► FNV-1a Hash (32-bit) ──► Mulberry32 Generator ──► Deterministic [0, 1) Floats
@@ -312,7 +312,7 @@ This architecture allows the Node.js test suite to run thousands of simulated fr
 
 ## 4. Input Duality & Tactile Ergonomics
 
-A game that only works well with a mechanical keyboard fails mobile players; a game that only works with touch swipes feels sluggish on desktop. Arcade Universe treats both input paradigms as equal.
+A game that only works well with a mechanical keyboard fails mobile players; a game that only works with touch swipes feels sluggish on desktop. Arcade Fox treats both input paradigms as equal.
 
 ```
        Desktop Keyboard (WASD / Arrows / Space)
@@ -369,7 +369,7 @@ Whenever the runtime detects a pause event or blur notification, it invokes `can
 
 ## 5. The Procedural Web Audio Sound Chip
 
-Audio is fifty percent of an arcade game's feel. Rather than bundling megabytes of compressed audio files, Arcade Universe implements a **procedural Web Audio sound chip** right inside `assets/arcade.js`.
+Audio is fifty percent of an arcade game's feel. Rather than bundling megabytes of compressed audio files, Arcade Fox implements a **procedural Web Audio sound chip** right inside `assets/arcade.js`.
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -434,7 +434,7 @@ Modern browsers block audio contexts from playing until the user interacts with 
 
 ### The Privacy Guarantee: Zero Telemetry
 
-Arcade Universe adheres to a strict client-side data boundary:
+Arcade Fox adheres to a strict client-side data boundary:
 - **No Remote Database**: Your scores, medals, and favorites never leave your computer or phone.
 - **No Third-Party Cookies or Beacons**: No third-party network requests are ever made.
 - **Zero Identity Requirements**: No usernames, passwords, social logins, or wallet connections.
@@ -473,7 +473,7 @@ To prevent corrupt or outdated storage payloads from causing fatal runtime error
 
 ### Canvas-Native Procedural Vector Aesthetics
 
-All visual art in Arcade Universe is rendered with pure mathematical 2D canvas routines:
+All visual art in Arcade Fox is rendered with pure mathematical 2D canvas routines:
 - Path geometry (`ctx.beginPath()`, `ctx.arc()`, `ctx.roundRect()`, `ctx.lineTo()`)
 - Multi-stop linear and radial gradients (`ctx.createLinearGradient()`, `ctx.createRadialGradient()`)
 - Glow effects (`ctx.shadowColor`, `ctx.shadowBlur`)
@@ -483,7 +483,7 @@ This procedural vector approach ensures that graphics scale with infinite mathem
 
 ### The Cyber-Retro Neon Color Token Palette
 
-The Arcade Universe uses a curated color system designed for high contrast, retro warmth, and instantaneous genre recognition against dark canvas grounds:
+Arcade Fox uses a curated color system designed for high contrast, retro warmth, and instantaneous genre recognition against dark canvas grounds:
 
 ```
 Canvas Grounds:
@@ -590,7 +590,7 @@ The 100 titles in the collection are curated into 8 thematic wings:
 
 ## 9. Authoring a New Cabinet: Contributor Walkthrough
 
-Adding a new game to the Arcade Universe requires no complex toolchains. Follow this five-step walkthrough:
+Adding a new game to Arcade Fox requires no complex toolchains. Follow this five-step walkthrough:
 
 ### Step 1: Register in Catalog
 Add your game definition to `CATALOG` inside `assets/core.js`:
@@ -673,8 +673,8 @@ Run the test suite to ensure your new game fulfills all determinism, seed reprod
 npm test
 ```
 
-When all tests pass, submit your pull request. Welcome to the Arcade Universe!
+When all tests pass, submit your pull request. Welcome to Arcade Fox!
 
 ---
 
-*Arcade Run (Candy Arcade) is free, open-source software built for the joy of playing. Explore the full collection at [Candy Arcade Hub](../arcade.html), launch the interactive [Companion Portal](../portal.html), or dive straight into the classic [Candy Drop](../index.html).*
+*Arcade Fox is free, open-source software built for the joy of playing. Explore the full collection at [Arcade Fox Hub](../arcade.html), launch the interactive [Companion Portal](../portal.html), or dive straight into the classic [Candy Drop](../index.html).*

@@ -264,7 +264,7 @@ function buildArcadeTicketSvg() {
   <!-- ==================== LEFT STUB ("KEEP THIS COUPON") ==================== -->
   <g transform="translate(100, 130)">
     <!-- Vertical Text -->
-    <text x="0" y="-72" font-family="'Courier New', monospace" font-size="10" font-weight="900" text-anchor="middle" fill="#7a5833" letter-spacing="2">★ CANDY ARCADE ★</text>
+    <text x="0" y="-72" font-family="'Courier New', monospace" font-size="10" font-weight="900" text-anchor="middle" fill="#7a5833" letter-spacing="2">★ ARCADE FOX ★</text>
     <text x="0" y="-48" font-family="'Impact', sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="#2d2218" letter-spacing="1">ADMIT ONE</text>
     <text x="0" y="-30" font-family="'Courier New', monospace" font-size="9" font-weight="bold" text-anchor="middle" fill="#b82626">TICKET #00100</text>
 
@@ -285,7 +285,7 @@ function buildArcadeTicketSvg() {
   <!-- ==================== MAIN TICKET BODY ==================== -->
   <!-- Top Marquee Header -->
   <text x="450" y="52" font-family="'Courier New', monospace" font-size="12" font-weight="900" text-anchor="middle" fill="#7a5833" letter-spacing="3">
-    ★ ARCADE RUN ENTERTAINMENT SYSTEM ★
+    ★ ARCADE FOX ENTERTAINMENT SYSTEM ★
   </text>
 
   <!-- Giant Bold Headline -->
@@ -325,7 +325,7 @@ function buildArcadeTicketSvg() {
     }).join('')}
   </g>
   <text x="365" y="232" font-family="'Courier New', monospace" font-size="9" font-weight="bold" text-anchor="middle" fill="#5c432d" letter-spacing="2">
-    SERIAL NO. 2026-ARCADE-RUN-100G-INFINITY
+    SERIAL NO. 2026-ARCADE-FOX-100G-INFINITY
   </text>
 </svg>
 `;
@@ -399,7 +399,7 @@ function buildHallOfFameSvg() {
     </text>
   </g>
   <text x="400" y="112" font-family="'Courier New', monospace" font-size="11" font-weight="900" text-anchor="middle" fill="#00f0ff" letter-spacing="2">
-    CANDY ARCADE GLOBAL LEADERBOARD • 100 PLAYABLE TITLES
+    ARCADE FOX GLOBAL LEADERBOARD • 100 PLAYABLE TITLES
   </text>
 
   <!-- Table Header Bar -->

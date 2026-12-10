@@ -3,7 +3,7 @@
     <color name="arcade_night">#101219</color>
     <color name="arcade_lime">#C0F791</color>
     <color name="arcade_ink">#172019</color>
-    <style name="Theme.CandyArcade" parent="android:Theme.Material.NoActionBar">
+    <style name="Theme.ArcadeFox" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/arcade_night</item>
         <item name="android:colorAccent">@color/arcade_lime</item>
         <item name="android:statusBarColor">@android:color/transparent</item>

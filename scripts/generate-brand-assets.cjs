@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Main generator script for all Arcade Universe brand and motion assets.
+ * Main generator script for all Arcade Fox brand and motion assets.
  * Outputs crisp SVG and optimized GIF assets to assets/brand/ and docs/assets/.
  */
 
@@ -10,7 +10,7 @@ const path = require('node:path');
 
 const {
   buildArcadeCabinetSvg,
-  buildCandyArcadeBannerSvg,
+  buildArcadeFoxBannerSvg,
   buildSocialPreviewSvg,
   generateArcadeCabinetGif
 } = require('./brand-builder/build-banners.cjs');
@@ -43,7 +43,7 @@ const docsAssetsDir = path.join(rootDir, 'docs', 'assets');
 fs.mkdirSync(brandDir, { recursive: true });
 fs.mkdirSync(docsAssetsDir, { recursive: true });
 
-console.log('🎮 Generating Arcade Universe brand & motion assets...');
+console.log('🎮 Generating Arcade Fox brand & motion assets...');
 
 const generatedFiles = [];
 
@@ -67,7 +67,7 @@ function saveAsset(filename, content) {
 console.log('\n[1/4] Generating Hero Banners & Arcade Cabinet...');
 saveAsset('arcade-cabinet-hero.svg', buildArcadeCabinetSvg());
 saveAsset('arcade-cabinet-hero.gif', generateArcadeCabinetGif());
-saveAsset('candy-arcade-banner.svg', buildCandyArcadeBannerSvg());
+saveAsset('arcade-fox-banner.svg', buildArcadeFoxBannerSvg());
 saveAsset('social-preview.svg', buildSocialPreviewSvg());
 
 // 2. Arcade Props

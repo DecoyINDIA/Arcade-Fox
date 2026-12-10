@@ -1,6 +1,6 @@
-# Arcade Universe · Repository Metadata & Brand Specification
+# Arcade Fox · Repository Metadata & Brand Specification
 
-> **Official repository branding, discovery metadata, and game design manifesto for Candy Arcade (Arcade Run).**
+> **Official repository branding, discovery metadata, and game design manifesto for Arcade Fox.**
 
 ---
 
@@ -103,7 +103,7 @@ arcade, browser-games, canvas-games, html5-games, javascript, no-dependencies, r
 
 ## 4. The Game Design Manifesto
 
-Every title in the Arcade Universe adheres to the **Ten Golden Rules**:
+Every title in Arcade Fox adheres to the **Ten Golden Rules**:
 
 1. **The Three-Second Rule**: A player must understand their primary objective and core interaction within three seconds of launching the cabinet.
 2. **Mechanical Purity**: Focus on one verb (jump, slice, drift, launch, merge, rotate) and polish its kinetic feel until it sings.
@@ -141,7 +141,7 @@ The 100 games are distributed across 8 thematic wings:
 
 ## 6. GitHub Repository Configuration Checklist
 
-- [x] **Repository Name**: `candy-drop` (Internal: `Arcade Run` / `Candy Arcade`)
+- [x] **Repository Name**: `candy-drop` (Internal: `Arcade Fox`)
 - [x] **Primary Branch**: `main`
 - [x] **GitHub Pages Publishing**: Enabled from `/` (root) on `main` branch
 - [x] **Social Preview Graphic**: `assets/brand/social-preview.png` (1280×640px)

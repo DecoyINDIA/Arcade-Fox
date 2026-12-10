@@ -20,4 +20,4 @@ http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': types[path.extname(filename)] || 'application/octet-stream', 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' });
     res.end(bytes);
   });
-}).listen(port, host, () => console.log('Candy Arcade: http://localhost:' + port + '/arcade.html'));
+}).listen(port, host, () => console.log('Arcade Fox: http://localhost:' + port + '/arcade.html'));

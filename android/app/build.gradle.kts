@@ -24,11 +24,11 @@ val prepareArcadeAssets by tasks.registering(Exec::class) {
 }
 
 android {
-    namespace = "com.decoyindia.candyarcade"
+    namespace = "com.decoyindia.arcadefox"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.decoyindia.candyarcade"
+        applicationId = "com.decoyindia.arcadefox"
         minSdk = 26
         targetSdk = 36
         versionCode = 1

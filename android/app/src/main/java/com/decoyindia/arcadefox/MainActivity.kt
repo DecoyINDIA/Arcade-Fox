@@ -1,4 +1,4 @@
-package com.decoyindia.candyarcade
+package com.decoyindia.arcadefox
 
 import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
@@ -197,7 +197,7 @@ class MainActivity : ComponentActivity() {
     }
 
     companion object {
-        const val EXTRA_URL = "com.decoyindia.candyarcade.URL"
+        const val EXTRA_URL = "com.decoyindia.arcadefox.URL"
         private val BACKGROUND = Color.rgb(0x10, 0x12, 0x19)
     }
 }

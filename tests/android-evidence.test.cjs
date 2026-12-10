@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const { parseResults, record } = require('../scripts/record-android-evidence.cjs');
 
 const xml = `<?xml version='1.0' encoding='UTF-8' ?>
-<testsuite name="com.decoyindia.candyarcade.AllGamesTest" tests="4">
+<testsuite name="com.decoyindia.arcadefox.AllGamesTest" tests="4">
   <properties><property name="device" value="Pixel(AVD) - 16" /></properties>
   <testcase name="launchesPlaysPausesAndRecords[skybound]" classname="x" time="2.1" />
   <testcase name="launchesPlaysPausesAndRecords[starfall]" classname="x" time="2.4">

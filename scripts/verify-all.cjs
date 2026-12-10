@@ -15,7 +15,7 @@ function verifyAll() {
     catalogCoverage: 0
   };
 
-  console.log('=== ARCADE UNIVERSE COMPREHENSIVE QA & VERIFICATION ===\n');
+  console.log('=== ARCADE FOX COMPREHENSIVE QA & VERIFICATION ===\n');
 
   // 1. Files to verify
   const targetFiles = [
@@ -291,7 +291,7 @@ function verifyAll() {
     'badge-gold-medalist.svg',
     'badge-pixel-perfect.svg',
     'badge-speedrunner.svg',
-    'candy-arcade-banner.svg',
+    'arcade-fox-banner.svg',
     'hall-of-fame.svg',
     'insert-coin.gif',
     'insert-coin.svg',

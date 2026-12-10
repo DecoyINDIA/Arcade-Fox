@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://decoyindia.github.io/candy-drop/arcade.html">
-    <img src="assets/brand/candy-arcade-banner.svg" alt="Candy Arcade - 100 Browser Games" width="880">
+    <img src="assets/brand/arcade-fox-banner.svg" alt="Arcade Fox - 100 Browser Games" width="880">
   </a>
 </p>
 
@@ -22,12 +22,12 @@
   </a>
   <br>
   <a href="https://decoyindia.github.io/candy-drop/arcade.html">
-    <img src="assets/brand/insert-coin.gif" alt="INSERT COIN - Launch Candy Arcade" width="280">
+    <img src="assets/brand/insert-coin.gif" alt="INSERT COIN - Launch Arcade Fox" width="280">
   </a>
 </p>
 
 <p align="center">
-  <a href="https://decoyindia.github.io/candy-drop/arcade.html"><b>🕹️ ENTER CANDY ARCADE HUB (100 GAMES) →</b></a>
+  <a href="https://decoyindia.github.io/candy-drop/arcade.html"><b>🕹️ ENTER ARCADE FOX HUB (100 GAMES) →</b></a>
   &nbsp;&nbsp;•&nbsp;&nbsp;
   <a href="https://decoyindia.github.io/candy-drop/index.html"><b>🍬 PLAY ORIGINAL CANDY DROP →</b></a>
   &nbsp;&nbsp;•&nbsp;&nbsp;
@@ -44,9 +44,9 @@
   </a>
 </p>
 
-Welcome to **Candy Arcade**—an extraordinary universe of **100 handcrafted, zero-dependency browser games** built entirely on the native web platform. 
+Welcome to **Arcade Fox**—an extraordinary universe of **100 handcrafted, zero-dependency browser games** built entirely on the native web platform. 
 
-In an era where loading a casual web page often demands forty megabytes of bloated JavaScript bundles, intrusive tracking telemetry, and mandatory account paywalls, Candy Arcade stands as a radical design manifesto: **pure, instant, unadulterated gameplay that boots in milliseconds, runs offline, and will still play flawlessly thirty years from today.**
+In an era where loading a casual web page often demands forty megabytes of bloated JavaScript bundles, intrusive tracking telemetry, and mandatory account paywalls, Arcade Fox stands as a radical design manifesto: **pure, instant, unadulterated gameplay that boots in milliseconds, runs offline, and will still play flawlessly thirty years from today.**
 
 Every single game in this collection is an autonomous micro-world featuring:
 * 🚀 **Zero Downloads & Zero Install:** Run directly from GitHub Pages or locally via `file://` protocol.
@@ -60,7 +60,7 @@ Every single game in this collection is an autonomous micro-world featuring:
 
 ## ⚡ Why This Arcade Is Built Different
 
-| Architectural Pillar | How Typical Web Games Work | How Candy Arcade Operates |
+| Architectural Pillar | How Typical Web Games Work | How Arcade Fox Operates |
 | :--- | :--- | :--- |
 | **Dependency Footprint** | Heavy 15–50 MB node_modules, bundlers, and third-party engines. | **0 KB dependencies.** 100% written in standard, evergreen browser APIs. |
 | **Startup Latency** | Lengthy loading screens, asset fetching, and splash ads. | **Instantaneous.** 0ms bundle parse; renders first interactive frame immediately. |
@@ -73,7 +73,7 @@ Every single game in this collection is an autonomous micro-world featuring:
 
 ## 🏛️ The Arcade Floor: Eight Curated Wings
 
-The 100 cabinets of Candy Arcade are systematically organized into eight specialized architectural wings, each presided over by a legendary genre champion mascot:
+The 100 cabinets of Arcade Fox are systematically organized into eight specialized architectural wings, each presided over by a legendary genre champion mascot:
 
 <p align="center">
   <img src="assets/brand/mascots-lineup.svg" alt="The Eight Arcade Genre Mascots on Tournament Podium" width="940">
@@ -364,7 +364,7 @@ Browse the entire 100-cabinet collection organized across all eight arcade wings
 
 ## 🪙 "Insert Coin to Run": Quickstart & Local Play
 
-Candy Arcade is built from the ground up to require **zero compilation, zero transpilation, and zero build tools**. You can run the entire arcade directly off your local filesystem.
+Arcade Fox is built from the ground up to require **zero compilation, zero transpilation, and zero build tools**. You can run the entire arcade directly off your local filesystem.
 
 <p align="center">
   <a href="https://decoyindia.github.io/candy-drop/arcade.html">
@@ -381,7 +381,7 @@ If you prefer running with a lightweight local web server for development or tes
 ```bash
 # Option A: Built-in Node 22+ server (Zero npm dependencies!)
 npm start
-# -> Serving Candy Arcade at http://localhost:8321/arcade.html
+# -> Serving Arcade Fox at http://localhost:8321/arcade.html
 
 # Option B: Python 3 instant server
 python3 -m http.server 8321
@@ -406,7 +406,7 @@ npm run test:browser
 
 ## ⚙️ Architecture: Inside the Cabinet's Guts
 
-Candy Arcade is engineered as a masterclass in modern, dependency-free web systems. Here is how the runtime operates under the hood:
+Arcade Fox is engineered as a masterclass in modern, dependency-free web systems. Here is how the runtime operates under the hood:
 
 ```
    ┌────────────────────────────────────────────────────────────────────────┐
@@ -487,7 +487,7 @@ Test your mastery across the entire 100-cabinet floor to unlock all six legendar
 
 ## 🕹️ Easter Eggs & Cabinet Secrets
 
-True retro arcades always conceal hidden dip switches, secret button sequences, and legendary leaderboards. Candy Arcade is no exception:
+True retro arcades always conceal hidden dip switches, secret button sequences, and legendary leaderboards. Arcade Fox is no exception:
 
 ### 🏆 Retro High Scores Hall of Fame
 
@@ -558,5 +558,5 @@ Append `?test=1` to any game URL (e.g. `https://decoyindia.github.io/candy-drop/
 This repository and its entire 100-cabinet game collection are open source and free for the world to explore, study, play, and enjoy. Built with ❤️ for the pure web platform.
 
 <p align="center">
-  <b>Candy Arcade © 2024–2026. Made with pure web standards. No cookies. No trackers. Just play.</b>
+  <b>Arcade Fox © 2024–2026. Made with pure web standards. No cookies. No trackers. Just play.</b>
 </p>

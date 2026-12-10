@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Pixel art matrices and color palettes for Arcade Universe brand assets.
+ * Pixel art matrices and color palettes for Arcade Fox brand assets.
  * 0 or '.' represents transparent. Other characters map to hex colors in each sprite's palette.
  */
 

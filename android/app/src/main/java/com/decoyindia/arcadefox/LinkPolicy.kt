@@ -1,4 +1,4 @@
-package com.decoyindia.candyarcade
+package com.decoyindia.arcadefox
 
 /** Decides where a navigation goes: the bundled arcade, another app, or nowhere. */
 object LinkPolicy {
