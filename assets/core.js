@@ -1412,6 +1412,9 @@ if (typeof CanvasRenderingContext2D !== 'undefined' && CanvasRenderingContext2D.
   function browserStorage() {
     return storage({ getItem(key) { return window.localStorage.getItem(key); }, setItem(key, value) { window.localStorage.setItem(key, value); } });
   }
+  // Shared links must reach a real website, even from inside the Android app's local origin.
+  const PUBLIC_ROOT = 'https://decoyindia.github.io/candy-drop/', APP_ORIGIN = 'https://appassets.androidplatform.net/';
+  function publicUrl(url) { const page = String(url).replace(/[?#].*$/, ''); return page.startsWith(APP_ORIGIN) ? PUBLIC_ROOT + page.slice(APP_ORIGIN.length).replace(/^arcade\//, '') : page; }
   function href(game, prefix = '') { return game.id === 'candy-drop' ? prefix + 'index.html' : prefix + 'games/' + game.id + '/index.html'; }
-  return { CATALOG, STORAGE_KEY, hash, random, dayKey, dailyGame, score, medal, blank, sanitize, storage, browserStorage, href };
+  return { CATALOG, STORAGE_KEY, hash, random, dayKey, dailyGame, score, medal, blank, sanitize, storage, browserStorage, href, publicUrl };
 });

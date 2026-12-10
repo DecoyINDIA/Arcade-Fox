@@ -208,7 +208,7 @@
         pool.sort((a, b) => Number(!!records[a.id]?.plays) - Number(!!records[b.id]?.plays) || Number(b.group === current?.group) - Number(a.group === current?.group));
         const next = pool[0] || Core.CATALOG[0]; const link = el('a', 'button secondary', 'Try ' + next.title + ' →'); link.href = Core.href(next, '../../'); row.append(link); panel.append(row);
         const share = button('Copy my score', 'quiet-link', async () => {
-          const text = config.title + ': ' + fmt(points) + ' points' + (mode === 'daily' ? ' in the ' + day + ' daily challenge' : '') + '. Can you beat it? ' + location.href.replace(/[?#].*$/, '') + (mode === 'daily' ? '?mode=daily' : '');
+          const text = config.title + ': ' + fmt(points) + ' points' + (mode === 'daily' ? ' in the ' + day + ' daily challenge' : '') + '. Can you beat it? ' + Core.publicUrl(location.href) + (mode === 'daily' ? '?mode=daily' : '');
           try { await navigator.clipboard.writeText(text); share.textContent = 'Copied!'; }
           catch (_) { const output = el('textarea', 'share-fallback'); output.value = text; output.readOnly = true; output.setAttribute('aria-label', 'Score text to copy'); panel.append(output); output.select(); share.textContent = 'Select and copy the text below'; }
         });

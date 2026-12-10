@@ -147,3 +147,10 @@ test('storage reads return isolated sanitized snapshots', () => {
   assert.equal(store.read().games.starfall.best, 500);
   assert.deepEqual(store.read().favorites, []);
 });
+
+test('shared links point to the public site, also from the Android app origin', () => {
+  assert.equal(Core.publicUrl('https://appassets.androidplatform.net/games/skybound/index.html?test=1#x'), 'https://decoyindia.github.io/candy-drop/games/skybound/index.html');
+  assert.equal(Core.publicUrl('https://appassets.androidplatform.net/arcade/games/skybound/index.html'), 'https://decoyindia.github.io/candy-drop/games/skybound/index.html');
+  assert.equal(Core.publicUrl('https://decoyindia.github.io/candy-drop/index.html?mode=daily'), 'https://decoyindia.github.io/candy-drop/index.html');
+  assert.equal(Core.publicUrl('http://localhost:8321/arcade.html'), 'http://localhost:8321/arcade.html');
+});
