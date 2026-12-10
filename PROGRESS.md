@@ -2,12 +2,33 @@
 
 Running log for whoever picks this up next. Newest session first.
 
+## 2026-12-10 (evening): published
+
+### Asked
+Push, and publish on Xolver like the other apps.
+
+### Done
+- Pushed `main`: GitHub Pages now serves phone play (checked live).
+- **Android release `v1.0.0`** on [GitHub Releases](https://github.com/DecoyINDIA/candy-drop/releases/tag/v1.0.0): `CandyArcade-1.0.0-android-universal-signed.apk` (2.5 MB, 100 games bundled) + `SHA256SUMS`. Signed APK installed and played on the API 36 emulator.
+- **Signing**: the release build signs with `android/.signing/website.p12` (password in `website.password`), same pattern as Orihon. Both are git-ignored and exist only on this PC.
+- **Xolver Apps** (`DecoyINDIA/xolver.com` `main`): Candy Arcade is now "Download available" for Android + Web, with Get (APK) and "Play in browser" side by side, and a store icon. Deployed to Hostinger and checked live at https://xolver.in/products/candy-arcade/.
+- **CI fixes**: the Android job failed at SDK setup (`setup-android` default installs the retired `tools` package), and the browser job failed on Balance Box because Chromium's `(pointer: coarse)` read false after earlier touch tests, so the test clicked instead of tapping. Both fixed.
+
+### Decisions and why
+- Website key, not a Play key: matches how Orihon ships on Xolver; a Play Store edition would get its own key later.
+- Version 1.0.0 / versionCode 1. **Every update must bump versionCode and use the same key**, or it won't install over 1.0.0.
+
+### Next 3 steps
+1. Back up `android/.signing/` somewhere safe (password manager or offline drive). Losing it means users must uninstall to update.
+2. Try the APK on a real phone (tilt, vibration, thumb reach).
+3. Tap-to-select for the puzzle boards that still ignore taps (BACKLOG 8).
+
 ## 2026-12-10 (later): phone-native controls
 
 ### Asked
 Keep both Android apps but merge the web-hub one to `main`; make every game feel like a native phone game (thumb controls, tilt for racing, etc.), and check all games.
 
-### Done (on `main`, not pushed)
+### Done (pushed 2026-12-10)
 - Merged `android-webhub-shell` into `main` (`fdb9f24`). `android-foundation` stays on its own branch, untouched.
 - **Audit** (`scripts/audit-touch.cjs`): before this work, a landscape phone could not show the board and the controls together in any game (controls sat under the board, below the fold), and tapping the board did nothing in 39 of 99 games (mostly action games, where buttons are the right input; the puzzle ones are BACKLOG 8). Also found and fixed a runtime bug: a quick tap on the board was dropped because lifting the finger fired `pointerleave` first.
 - **Phone play** (shared runtime, all 99 runtime games, no per-game code): starting a run with a finger goes full screen. Board on top, controls under the thumbs:
