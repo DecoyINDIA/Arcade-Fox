@@ -205,7 +205,7 @@ function verifyAll() {
       }
     }
 
-    // Check HTML <img src="..."> in markup
+    // Check HTML <img src="..."> and <source srcset="..."> in markup
     const htmlImgRegex = /<img\s+[^>]*src=["']([^"']+)["'][^>]*>/gi;
     while ((match = htmlImgRegex.exec(markupContent)) !== null) {
       const src = match[1].trim();
@@ -213,9 +213,16 @@ function verifyAll() {
         checkImageFile(src, relPath);
       }
     }
+    const htmlSrcsetRegex = /<source\s+[^>]*srcset=["']([^"']+)["'][^>]*>/gi;
+    while ((match = htmlSrcsetRegex.exec(markupContent)) !== null) {
+      const src = match[1].trim();
+      if (!src.startsWith('http://') && !src.startsWith('https://')) {
+        checkImageFile(src, relPath);
+      }
+    }
 
     // Check for unclosed HTML tags (excluding void tags)
-    const voidTags = new Set(['img', 'br', 'hr', 'input', 'meta', 'link']);
+    const voidTags = new Set(['img', 'source', 'br', 'hr', 'input', 'meta', 'link']);
     const tagMatches = content.match(/<(\/?[a-zA-Z1-6]+)(?:\s+[^>]*?)?(\/?)>/g) || [];
     const openTags = [];
     for (const tagStr of tagMatches) {
@@ -279,32 +286,18 @@ function verifyAll() {
     }
   }
 
-  // 4. Validate All Brand Assets in assets/brand/ and docs/assets/
+  // 4. Validate All Brand & Motion Assets in assets/brand/ and docs/assets/
   const expectedBrandFiles = [
-    'achievement-badges.svg',
-    'arcade-cabinet-hero.gif',
-    'arcade-cabinet-hero.svg',
-    'arcade-ticket.svg',
-    'badge-100-club.svg',
-    'badge-coin-hunter.svg',
-    'badge-daily-champion.svg',
-    'badge-gold-medalist.svg',
-    'badge-pixel-perfect.svg',
-    'badge-speedrunner.svg',
+    'hero-title-sequence.gif',
     'arcade-fox-banner.svg',
-    'hall-of-fame.svg',
-    'insert-coin.gif',
-    'insert-coin.svg',
-    'konami-cheat-card.svg',
-    'mascot-beat-master.svg',
-    'mascot-neon-ninja.svg',
-    'mascot-orbital-mech.svg',
-    'mascot-pixel-king.svg',
-    'mascot-pixel-striker.svg',
-    'mascot-quantum-alchemist.svg',
-    'mascot-sweet-hopper.svg',
-    'mascot-velocity-racer.svg',
-    'mascots-lineup.svg',
+    'kinetic-manifesto.svg',
+    'gameplay-reel.gif',
+    'moire-epicycle-fox.gif',
+    'cabinet-sculpture.gif',
+    'genre-choreography.gif',
+    'architecture-machine.gif',
+    'closing-signature-dark.svg',
+    'closing-signature-light.svg',
     'social-preview.svg'
   ];
 
