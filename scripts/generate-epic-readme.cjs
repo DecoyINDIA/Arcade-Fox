@@ -12,7 +12,7 @@ const vm = require('node:vm');
 const { CATALOG } = require('../assets/core.js');
 
 const rootDir = path.resolve(__dirname, '..');
-const base = 'https://decoyindia.github.io/candy-drop/';
+const base = 'https://decoyindia.github.io/Arcade-Fox/';
 
 // 1. Load configs for all 100 games directly from source
 const gameConfigs = {};
@@ -100,7 +100,7 @@ doc += `<p align="center">
   &nbsp;·&nbsp;
   <a href="${base}index.html"><strong>Candy Drop ↗</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/DecoyINDIA/candy-drop/releases"><strong>Android APK ↗</strong></a>
+  <a href="https://github.com/DecoyINDIA/Arcade-Fox/releases"><strong>Android APK ↗</strong></a>
   &nbsp;·&nbsp;
   <a href="https://xolver.in/products/arcade-fox/"><strong>Xolver ↗</strong></a>
   &nbsp;·&nbsp;

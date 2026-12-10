@@ -47,7 +47,7 @@ function verifyAll() {
 
   // Helper to resolve github.io URL to local path
   function mapGithubIoToLocal(url) {
-    const base = 'https://decoyindia.github.io/candy-drop/';
+    const base = 'https://decoyindia.github.io/Arcade-Fox/';
     if (url === base || url === base + 'index.html') {
       return 'index.html';
     }
@@ -142,7 +142,7 @@ function verifyAll() {
       // Skip mailto or external protocols
       if (href.startsWith('mailto:')) continue;
 
-      if (href.startsWith('https://decoyindia.github.io/candy-drop/')) {
+      if (href.startsWith('https://decoyindia.github.io/Arcade-Fox/')) {
         const localRel = mapGithubIoToLocal(href);
         if (localRel) {
           const localFull = path.join(rootDir, localRel);
@@ -180,7 +180,7 @@ function verifyAll() {
       stats.linksChecked++;
       const href = match[1].trim();
       if (href.startsWith('#') || href.startsWith('mailto:')) continue;
-      if (href.startsWith('https://decoyindia.github.io/candy-drop/')) {
+      if (href.startsWith('https://decoyindia.github.io/Arcade-Fox/')) {
         const localRel = mapGithubIoToLocal(href);
         if (localRel && !fs.existsSync(path.join(rootDir, localRel))) {
           issues.push(`Broken GitHub Pages link in HTML tag in ${relPath}: href="${href}" -> ${localRel} not found`);
