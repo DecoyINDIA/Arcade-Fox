@@ -290,8 +290,11 @@
         catch (_) { api.toast('Fullscreen is unavailable. Try rotating your device for a wider view.'); }
         returnToGame(event);
       });
+      let phoneFrame = 0;
       function fitFullscreen() {
-        layoutPhone();
+        // Re-fit phone play on the next frame: fitting resizes the board, which can rewrap the status line
+        // that triggered this, and doing it inside the observer callback would loop.
+        if (immersive && !phoneFrame) phoneFrame = requestAnimationFrame(() => { phoneFrame = 0; layoutPhone(); });
         if (document.fullscreenElement !== $('game-shell')) return;
         const chrome = [...$('game-shell').children].filter(node => !node.classList.contains('stage')).reduce((height, node) => height + node.getBoundingClientRect().height, 0);
         $('game-shell').style.setProperty('--game-chrome', Math.ceil(chrome) + 'px');
@@ -306,7 +309,7 @@
           focusButton.setAttribute('aria-label', zoomed ? 'Show full scene' : 'Enlarge board');
           focusButton.title = zoomed ? 'Show full scene' : 'Enlarge board';
           focusButton.textContent = zoomed ? '−' : '+';
-          fitFullscreen(); resize(); draw();
+          layoutPhone(); fitFullscreen(); resize(); draw();
           $('game-status').textContent = zoomed ? 'Board enlarged. Game controls are unchanged.' : 'Full scene restored.';
           returnToGame(event);
         });

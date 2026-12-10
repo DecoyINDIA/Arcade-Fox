@@ -1769,8 +1769,8 @@ body.phone-play .pad-portrait .stage { margin:0; }
 .pad-knob { width:58px; height:58px; border-radius:50%; background:var(--game-accent); opacity:.9; box-shadow:0 5px 16px #0009,inset 0 -4px 0 #0003; pointer-events:none; }
 .pad-button {
   display:grid; place-items:center; min-width:66px; height:66px; padding:0 12px; border-radius:33px;
-  background:#ffffff17; border:2px solid #ffffff33; color:#f4f6fb; font:inherit; font-weight:800; font-size:14px; line-height:1.1;
-  box-shadow:0 4px 12px #0006; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  background:#262c38c7; border:2px solid #ffffff33; color:#f4f6fb; font:inherit; font-weight:800; font-size:14px; line-height:1.1;
+  box-shadow:0 4px 12px #0006; /* No backdrop blur: it costs every frame on low-end phones. */
 }
 .pad-button.wide { font-size:12px; }
 .pad-button.primary { min-width:84px; height:84px; border-radius:42px; border-color:var(--game-accent); background:color-mix(in srgb,var(--game-accent) 30%,#0b0e15b0); color:#fff; font-size:15px; }
