@@ -89,8 +89,9 @@ async function loadGame(page, slug, options = {}) {
   }
   // Phones start with a finger, which is what switches a run to full-screen phone play.
   const play = page.locator('#overlay-panel .button.primary');
-  // maxTouchPoints follows the test context; Chromium's (pointer: coarse) can change after CDP touch input.
-  if (await page.evaluate(() => navigator.maxTouchPoints > 0)) await play.tap(); else await play.click();
+  // Decide from the test's own context: on CI, Chromium sometimes reports no touch support
+  // ((pointer: coarse) and maxTouchPoints) inside a hasTouch context.
+  if (touchPages.has(page)) await play.tap(); else await play.click();
   await assertPhase(page, 'playing');
   await step(page, 0); // Exercise the initial draw immediately, without advancing the simulation.
 }
@@ -103,6 +104,7 @@ async function restartThroughMenu(page, expectedScore = 0) {
   assert.equal((await state(page)).score, expectedScore, 'restart restores the game-specific initial score');
 }
 
+const touchPages = new WeakSet();
 async function run(name, options, fn) {
   if (process.env.SMOKE_ONLY && !new RegExp(process.env.SMOKE_ONLY, 'i').test(name)) return; // e.g. SMOKE_ONLY="phone play"
   const context = await browser.newContext({
@@ -112,6 +114,7 @@ async function run(name, options, fn) {
     reducedMotion: 'reduce'
   });
   const page = await context.newPage();
+  if (options.mobile) touchPages.add(page);
   page.setDefaultTimeout(15000);
   const errors = [], badResponses = [];
   page.on('pageerror', error => errors.push(error.stack || error.message));
