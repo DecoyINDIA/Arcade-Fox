@@ -87,7 +87,9 @@ async function loadGame(page, slug, options = {}) {
     assert.ok(menu.ruleFont >= 11, 'Mobile instructions must retain the readable type size');
     await screenshot(page, `${slug}-mobile-menu.png`, page.locator('#game-shell'));
   }
-  await page.locator('#overlay-panel .button.primary').click();
+  // Phones start with a finger, which is what switches a run to full-screen phone play.
+  const play = page.locator('#overlay-panel .button.primary');
+  if (await page.evaluate(() => matchMedia('(pointer: coarse)').matches)) await play.tap(); else await play.click();
   await assertPhase(page, 'playing');
   await step(page, 0); // Exercise the initial draw immediately, without advancing the simulation.
 }
@@ -101,8 +103,9 @@ async function restartThroughMenu(page, expectedScore = 0) {
 }
 
 async function run(name, options, fn) {
+  if (process.env.SMOKE_ONLY && !new RegExp(process.env.SMOKE_ONLY, 'i').test(name)) return; // e.g. SMOKE_ONLY="phone play"
   const context = await browser.newContext({
-    viewport: options.mobile ? { width: options.width || 390, height: options.height || 844 } : { width: 1365, height: 1000 },
+    viewport: options.viewport || (options.mobile ? { width: options.width || 390, height: options.height || 844 } : { width: 1365, height: 1000 }),
     deviceScaleFactor: options.mobile ? 2 : 1,
     isMobile: !!options.mobile, hasTouch: !!options.mobile,
     reducedMotion: 'reduce'
@@ -319,23 +322,45 @@ async function main() {
     await page.waitForFunction(() => [...document.images].every(image => image.complete && image.naturalWidth > 0));
     await assertNoOverflow(page); await assertHubLayout(page, true); await screenshot(page, 'hub-mobile.png');
   });
-  for (const slug of ALL_SLUGS) await run(`${slug} mobile controls`, { mobile: true }, async (page, context) => {
+  for (const slug of ALL_SLUGS) await run(`${slug} phone controls`, { mobile: true }, async (page, context) => {
     await loadGame(page, slug, { menuScreenshot: !SLUGS.includes(slug) || ['sunset-sprint', 'mini-golf-club'].includes(slug) }); await assertNoOverflow(page);
-    const targets = await page.locator('.control-button, .icon-button:not([hidden])').evaluateAll(buttons => buttons.map(button => ({ label: button.textContent, width: button.getBoundingClientRect().width, height: button.getBoundingClientRect().height })));
-    assert.ok(targets.length >= 1);
-    for (const target of targets) assert.ok(target.width >= 43.5 && target.height >= 43.5, `${target.label} touch target is too small: ${target.width}×${target.height}`);
+    assert.ok(await page.evaluate(() => document.body.classList.contains('phone-play')), 'A touch-screen run fills the screen');
+    const layout = await page.evaluate(() => {
+      const box = node => { const r = node.getBoundingClientRect(); return { label: (node.textContent || node.className).trim(), x: r.left, y: r.top, right: r.right, bottom: r.bottom, width: r.width, height: r.height, pad: !!node.closest('.touch-pad') }; };
+      const shown = node => node.getBoundingClientRect().width > 0 && getComputedStyle(node).visibility !== 'hidden';
+      return { width: innerWidth, height: innerHeight, stage: box(document.querySelector('.stage')),
+        targets: [...document.querySelectorAll('.pad-button:not(.sr-only), .pad-stick, .icon-button:not([hidden])')].filter(shown).map(box) };
+    });
+    const pad = layout.targets.filter(t => t.pad);
+    assert.ok(pad.length >= 1, 'The thumb pad must offer at least one control');
+    for (const t of layout.targets) {
+      assert.ok(t.width >= 43.5 && t.height >= 43.5, `${t.label} touch target is too small: ${t.width}×${t.height}`);
+      assert.ok(t.x >= -1 && t.y >= -1 && t.right <= layout.width + 1 && t.bottom <= layout.height + 1, `${t.label} must sit on screen`);
+    }
+    for (const [i, a] of pad.entries()) for (const b of pad.slice(i + 1))
+      assert.ok(a.right <= b.x + 1 || b.right <= a.x + 1 || a.bottom <= b.y + 1 || b.bottom <= a.y + 1, `${a.label} overlaps ${b.label}`);
+    assert.ok(layout.stage.right <= layout.width + 1 && layout.stage.bottom <= layout.height + 1, 'The board must fit the screen');
     const stats = await page.locator('.hud-item strong').evaluateAll(nodes => nodes.map(n => ({ text:n.textContent, width:n.clientWidth, content:n.scrollWidth })));
     for (const stat of stats) assert.ok(stat.content <= stat.width + 1, `Mobile status must fit its column: ${stat.text}`);
     const box = await page.locator('#game').boundingBox(); assert.ok(Math.abs(box.width / box.height - 1.6) < 0.02, 'Active canvas must preserve its aspect ratio');
     await step(page, slug === 'neon-dojo' ? 1.8 : 0.1);
-    const control = page.locator('.control-button').first(); await control.scrollIntoViewIfNeeded(); const target = await control.boundingBox();
     const cdp = await context.newCDPSession(page);
-    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: target.x + target.width / 2, y: target.y + target.height / 2, id: 1 }] });
-    assert.ok((await control.getAttribute('class')).includes('held'), 'Real touch must press the mapped control');
+    const stick = page.locator('.pad-stick');
+    let target, expected;
+    if (await stick.count()) {
+      const axes = await stick.getAttribute('data-axes'), area = await stick.boundingBox();
+      target = { x: area.x + area.width / 2 + (axes.includes('x') ? 50 : 0), y: area.y + area.height / 2 + (axes.includes('x') ? 0 : 50) };
+      expected = axes.includes('x') ? 'right' : 'down';
+    } else {
+      const control = page.locator('.pad-button:not(.sr-only)').first(), area = await control.boundingBox();
+      target = { x: area.x + area.width / 2, y: area.y + area.height / 2 }; expected = await control.getAttribute('data-pad-control');
+    }
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ ...target, id: 1 }] });
+    assert.ok((await page.evaluate(() => window.__arcade.held())).includes(expected), `Real touch must hold ${expected}`);
     await step(page, 0.12);
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await step(page);
-    assert.ok(!(await control.getAttribute('class')).includes('held'), 'Releasing touch must release the control');
-    await assertNoOverflow(page); await screenshot(page, `${slug}-mobile.png`, page.locator('#game-shell'));
+    assert.deepEqual(await page.evaluate(() => window.__arcade.held()), [], 'Lifting the finger must release the control');
+    await assertNoOverflow(page); await screenshot(page, `${slug}-mobile.png`);
     const focus = CATALOG.find(g => g.id === slug).focus;
     if (focus) {
       const beforeZoom = await inspect(page);
@@ -344,8 +369,83 @@ async function main() {
       const enlarged = await page.locator('#game').boundingBox();
       assert.ok(Math.abs(enlarged.width / enlarged.height - focus[2] / focus[3]) < .02);
       await assertNoOverflow(page);
-      await screenshot(page, `${slug}-mobile-enlarged.png`, page.locator('#game-shell'));
+      await screenshot(page, `${slug}-mobile-enlarged.png`);
     }
+  });
+
+  await run('Phone play: two thumbs, sliding, vibration, Back and leaving', { mobile: true, width: 844, height: 390 }, async (page, context) => {
+    await page.addInitScript(() => { window.__buzz = []; navigator.vibrate = pattern => { window.__buzz.push(pattern); return true; }; });
+    await loadGame(page, 'sunset-sprint');
+    const cdp = await context.newCDPSession(page), center = async selector => { const b = await page.locator(selector).boundingBox(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; };
+    const stick = await center('.pad-stick'), gas = await center('[data-pad-control="gas"]'), brake = await center('[data-pad-control="brake"]'), boost = await center('[data-pad-control="boost"]');
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: stick.x - 60, y: stick.y, id: 1 }, { ...gas, id: 2 }] });
+    assert.deepEqual((await page.evaluate(() => window.__arcade.held())).sort(), ['gas', 'left'], 'Steering and gas work together');
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: stick.x + 60, y: stick.y, id: 1 }, { ...gas, id: 2 }] });
+    // Browsers deliver touch moves with the next frame, so wait for them rather than reading at once.
+    await page.waitForFunction(() => window.__arcade.held().sort().join() === 'gas,right', null, { timeout: 3000 }).catch(() => {});
+    assert.deepEqual((await page.evaluate(() => window.__arcade.held())).sort(), ['gas', 'right'], 'The stick follows the thumb');
+    await page.waitForTimeout(150); // Let the frame-aligned moves land before lifting, as a real thumb would.
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ ...brake, id: 3 }] });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: (brake.x + boost.x) / 2, y: brake.y, id: 3 }] });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ ...boost, id: 3 }] });
+    await page.waitForFunction(() => window.__arcade.held().join() === 'boost', null, { timeout: 3000 }).catch(() => {});
+    assert.deepEqual(await page.evaluate(() => window.__arcade.held()), ['boost'], 'A thumb slides from one button to the next');
+    await page.waitForTimeout(150);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    assert.deepEqual(await page.evaluate(() => window.__arcade.held()), []);
+    assert.ok((await page.evaluate(() => window.__buzz.length)) >= 1, 'Pressing a button gives a short buzz');
+    await screenshot(page, 'sunset-sprint-phone-landscape.png');
+    await page.goBack(); await page.waitForFunction(() => window.__arcade.state().phase === 'paused');
+    assert.equal(await page.evaluate(() => document.body.classList.contains('phone-play')), false, 'Back leaves full-screen play');
+    assert.match(page.url(), /sunset-sprint/, 'Back must not leave the game page');
+    await page.getByRole('button', { name: 'Vibration: On', exact: true }).tap();
+    assert.equal(JSON.parse(await page.evaluate(() => localStorage.getItem('candy-arcade-v1'))).haptics, false, 'The vibration choice is saved');
+    await page.getByRole('button', { name: /Keep playing/ }).tap(); await assertPhase(page, 'playing');
+    assert.equal(await page.evaluate(() => document.body.classList.contains('phone-play')), true);
+    const before = await page.evaluate(() => window.__buzz.length);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ ...gas, id: 4 }] });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    assert.equal(await page.evaluate(() => window.__buzz.length), before, 'Vibration off means no buzz');
+    await page.getByRole('button', { name: 'Leave full-screen play', exact: true }).tap();
+    await assertPhase(page, 'paused');
+    assert.equal(await page.evaluate(() => document.body.classList.contains('phone-play')), false);
+    await assertNoOverflow(page);
+  });
+
+  await run('Phone play: tilt steering', { mobile: true, width: 844, height: 390 }, async page => {
+    await loadGame(page, 'sunset-sprint');
+    await page.locator('#pause-button').tap(); await assertPhase(page, 'paused');
+    const orient = (beta, gamma) => page.evaluate(([beta, gamma]) => window.dispatchEvent(Object.assign(new Event('deviceorientation'), { beta, gamma, alpha: 0 })), [beta, gamma]);
+    await page.getByRole('button', { name: 'Tilt to steer: Off', exact: true }).tap();
+    await orient(10, 2);
+    await page.getByRole('button', { name: /Keep playing/ }).tap(); await assertPhase(page, 'playing');
+    assert.equal(await page.locator('.pad-stick').isVisible(), false, 'With tilt on, the stick makes room');
+    await step(page); assert.deepEqual(await page.evaluate(() => window.__arcade.held()), [], 'How the phone is held at the start is straight ahead');
+    const angle = await page.evaluate(() => screen.orientation?.angle || 0);
+    // Landscape rotates the axes: tipping the right side of the screen down is beta in one direction.
+    const tipRight = angle === 90 ? [10 + 30, 2] : angle === 270 ? [10 - 30, 2] : [10, 32];
+    await orient(...tipRight); await step(page);
+    assert.deepEqual(await page.evaluate(() => window.__arcade.held()), ['right'], 'A full tilt steers right');
+    await orient(10, 2); await step(page);
+    assert.deepEqual(await page.evaluate(() => window.__arcade.held()), []);
+    const saved = JSON.parse(await page.evaluate(() => localStorage.getItem('candy-arcade-v1')));
+    assert.deepEqual(saved.tilt, ['sunset-sprint'], 'Tilt is remembered per game');
+  });
+
+  await run('Phone play: swipe moves grid games', { mobile: true }, async (page, context) => {
+    await loadGame(page, 'crate-escape'); await step(page, 0.1);
+    const before = await inspect(page), box = await page.locator('#game').boundingBox();
+    const cdp = await context.newCDPSession(page), c = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    let moved = false;
+    for (const [dx, dy] of [[70, 0], [-70, 0], [0, 70], [0, -70]]) {
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ ...c, id: 1 }] });
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: c.x + dx, y: c.y + dy, id: 1 }] });
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await step(page, 0.3);
+      if (JSON.stringify(await inspect(page)) !== JSON.stringify(before)) { moved = true; break; }
+    }
+    assert.ok(moved, 'A flick on the board must move the crate pusher');
+    assert.deepEqual(await page.evaluate(() => window.__arcade.held()), [], 'A swipe is a single press');
   });
 
   await run('Enlarged board fullscreen proportions', {}, async page => {
@@ -370,9 +470,9 @@ async function main() {
     await assertNoOverflow(page);
   });
 
-  await run('Fullscreen live HUD resizing', { mobile: true, height: 500 }, async page => {
+  await run('Fullscreen live HUD resizing', { viewport: { width: 390, height: 500 } }, async page => {
     await loadGame(page, 'orchard-keeper');
-    await page.locator('#fullscreen-button').tap();
+    await page.locator('#fullscreen-button').click();
     await page.waitForFunction(() => document.fullscreenElement?.id === 'game-shell');
     await press(page, 't', .15); await press(page, 't', .15);
     await page.clock.runFor(120);
@@ -391,7 +491,7 @@ async function main() {
   await run('Small phone board and toolbar layout', { mobile: true, width: 320 }, async page => {
     await loadGame(page, 'patchwork-park', { menuScreenshot: true });
     await assertNoOverflow(page);
-    const buttons = await page.locator('.control-button, .icon-button:not([hidden])').evaluateAll(nodes => nodes.map(n => ({ w: n.getBoundingClientRect().width, h: n.getBoundingClientRect().height })));
+    const buttons = await page.locator('.pad-button:not(.sr-only), .pad-stick, .icon-button:not([hidden])').evaluateAll(nodes => nodes.map(n => ({ w: n.getBoundingClientRect().width, h: n.getBoundingClientRect().height })).filter(b => b.w > 0));
     for (const button of buttons) assert.ok(button.w >= 43.5 && button.h >= 43.5);
     await page.getByRole('button', { name: 'Enlarge board', exact: true }).tap(); await step(page, 0);
     await assertNoOverflow(page);
@@ -433,7 +533,7 @@ async function main() {
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: center.x + (left ? -80 : 80), y: center.y, id: 1 }] }); await step(page);
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await step(page, 0.2);
     assert.equal((await inspect(page)).moves, before.moves + 1, 'A valid touch swipe must move the board');
-    const bank = page.locator('[data-control="finish"]'); await bank.tap(); await step(page);
+    const bank = page.locator('[data-pad-control="finish"]'); await bank.tap(); await step(page);
     await assertPhase(page, 'ended'); const result = await state(page);
     await page.reload({ waitUntil: 'load' });
     const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('candy-arcade-v1')).games['merge-lab']);

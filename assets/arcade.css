@@ -1715,3 +1715,78 @@ kbd {
   .hud-item .eyebrow { font-size:8px; overflow-wrap:anywhere; }
   .hud-item strong { white-space:normal; overflow-wrap:anywhere; line-height:1.4; }
 }
+
+/* Phone play: on touch screens a run fills the screen and the controls sit under the thumbs. */
+.touch-pad,.exit-play { display:none; }
+.phone-options { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:12px; }
+.phone-toggle { min-height:44px; font-size:12px; }
+body.phone-play { overflow:hidden; overscroll-behavior:none; }
+body.phone-play .game-shell {
+  position:fixed; inset:0; z-index:100; border:0; border-radius:0; box-shadow:none;
+  display:flex; flex-direction:column; align-items:center; background:#0b0e15;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(var(--pad-height,0px) + env(safe-area-inset-bottom)) env(safe-area-inset-left);
+  user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
+}
+body.phone-play .game-toolbar { order:0; width:100%; min-height:0; padding:4px 10px; gap:8px; flex-wrap:nowrap; border:0; }
+body.phone-play .scoreboard { gap:14px; }
+body.phone-play .score-block .eyebrow { font-size:7px; }
+body.phone-play .score-block strong { font-size:16px; }
+body.phone-play .score-block.best strong { font-size:13px; }
+body.phone-play .mode-label,body.phone-play #fullscreen-button { display:none; }
+body.phone-play .toolbar-buttons { margin-left:auto; gap:6px; }
+body.phone-play .icon-button { width:44px; height:44px; }
+body.phone-play .exit-play { display:grid; }
+body.phone-play .game-hud { order:1; width:100%; min-height:0; padding:0 6px 4px; border:0; background:transparent; flex-wrap:nowrap; justify-content:center; overflow:hidden; }
+body.phone-play .hud-item { padding:0 9px; flex:0 1 auto; min-width:0; }
+body.phone-play .hud-item .eyebrow { font-size:7px; }
+body.phone-play .hud-item strong { font-size:12px; line-height:1.3; white-space:normal; overflow-wrap:anywhere; }
+body.phone-play .stage,body.phone-play .stage.has-overlay { order:2; flex:none; aspect-ratio:auto; min-height:0; margin:auto 0; }
+body.phone-play .stage canvas { position:absolute; inset:0; }
+body.phone-play .controls-area { display:none; }
+body.phone-play .overlay,body.phone-play .stage.has-overlay .overlay {
+  position:fixed; inset:0; z-index:130; margin:0; min-height:0; aspect-ratio:auto;
+  padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom)); background:#0b0e15e8;
+}
+body.phone-play .overlay-panel { max-height:none; margin:auto; }
+body.phone-play .toast { z-index:115; }
+
+body.phone-play .touch-pad { display:block; position:absolute; inset:0; z-index:110; pointer-events:none; }
+.pad-cluster { position:absolute; bottom:calc(16px + env(safe-area-inset-bottom)); display:flex; align-items:flex-end; gap:10px; }
+.pad-left { left:calc(16px + env(safe-area-inset-left)); }
+.pad-right { right:calc(16px + env(safe-area-inset-right)); flex-wrap:wrap-reverse; justify-content:flex-end; max-width:min(46vw,250px); }
+.pad-right.many { max-width:min(52vw,236px); gap:7px; }
+body.phone-play .pad-portrait .stage { margin:0; }
+.pad-portrait .pad-cluster { bottom:calc(min(64px, var(--pad-height,0px) / 6) + env(safe-area-inset-bottom)); }
+/* When both thumbs' controls can't share a row, the buttons move up above the direction pad. */
+.touch-pad.stacked .pad-left { bottom:calc(16px + env(safe-area-inset-bottom)); }
+.touch-pad.stacked .pad-right { bottom:calc(30px + var(--left-h,0px) + env(safe-area-inset-bottom)); max-width:calc(100vw - 32px); }
+.pad-landscape .game-hud { position:absolute; top:calc(4px + env(safe-area-inset-top)); left:50%; transform:translateX(-50%); width:auto; max-width:calc(100% - 440px); padding:0; }
+.pad-landscape .pad-right.many { max-width:min(24vw,180px); }
+.pad-stick,.pad-button { pointer-events:auto; touch-action:none; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent; }
+.pad-stick { position:relative; display:grid; place-items:center; width:136px; height:136px; border-radius:50%; background:radial-gradient(circle,#ffffff0d 40%,#ffffff1c); border:2px solid #ffffff2b; }
+.pad-stick[data-axes="x"] { width:184px; height:86px; border-radius:43px; }
+.pad-stick[data-axes="y"] { width:86px; height:184px; border-radius:43px; }
+.pad-knob { width:58px; height:58px; border-radius:50%; background:var(--game-accent); opacity:.9; box-shadow:0 5px 16px #0009,inset 0 -4px 0 #0003; pointer-events:none; }
+.pad-button {
+  display:grid; place-items:center; min-width:66px; height:66px; padding:0 12px; border-radius:33px;
+  background:#ffffff17; border:2px solid #ffffff33; color:#f4f6fb; font:inherit; font-weight:800; font-size:14px; line-height:1.1;
+  box-shadow:0 4px 12px #0006; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+}
+.pad-button.wide { font-size:12px; }
+.pad-button.primary { min-width:84px; height:84px; border-radius:42px; border-color:var(--game-accent); background:color-mix(in srgb,var(--game-accent) 30%,#0b0e15b0); color:#fff; font-size:15px; }
+.pad-button.held { background:var(--game-accent); color:#101823; transform:scale(.93); }
+.pad-right.many .pad-button { min-width:50px; height:50px; border-radius:16px; padding:0 9px; font-size:12px; }
+.pad-cross { display:grid; gap:7px; }
+.pad-cross.axes-xy { grid-template-areas:". up ." "left . right" ". down ."; grid-template-columns:repeat(3,62px); grid-template-rows:repeat(3,56px); }
+.pad-cross.axes-xy .pad-button { min-width:0; width:100%; height:100%; border-radius:16px; padding:0 4px; font-size:12px; }
+.pad-cross [data-dir="up"] { grid-area:up; } .pad-cross [data-dir="down"] { grid-area:down; }
+.pad-cross [data-dir="left"] { grid-area:left; } .pad-cross [data-dir="right"] { grid-area:right; }
+.pad-cross.axes-x { display:flex; gap:12px; }
+.pad-cross.axes-x .pad-button { min-width:78px; height:78px; border-radius:22px; }
+.pad-cross.axes-y { display:flex; flex-direction:column; }
+.pad-cross.axes-y .pad-button { min-width:84px; height:62px; border-radius:18px; }
+.touch-pad[data-tilt="steer"].tilt-on .pad-left,.touch-pad[data-tilt="roll"].tilt-on .pad-left { display:none; }
+@media (max-height:360px) and (orientation:landscape) {
+  .pad-stick { width:118px; height:118px; } .pad-button { min-width:56px; height:56px; } .pad-button.primary { min-width:68px; height:68px; }
+}
+.pad-button.sr-only { position:absolute; width:1px; min-width:0; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); border:0; }

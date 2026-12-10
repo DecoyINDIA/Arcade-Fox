@@ -154,3 +154,59 @@ test('shared links point to the public site, also from the Android app origin', 
   assert.equal(Core.publicUrl('https://decoyindia.github.io/candy-drop/index.html?mode=daily'), 'https://decoyindia.github.io/candy-drop/index.html');
   assert.equal(Core.publicUrl('http://localhost:8321/arcade.html'), 'http://localhost:8321/arcade.html');
 });
+
+test('thumb stick: dead zone, eight directions and single-axis sticks', () => {
+  assert.deepEqual(Core.stickDirections(5, 5, 60), [], 'A resting thumb holds nothing');
+  assert.deepEqual(Core.stickDirections(40, 0, 60), ['right']);
+  assert.deepEqual(Core.stickDirections(-40, 2, 60), ['left']);
+  assert.deepEqual(Core.stickDirections(0, -40, 60), ['up']);
+  assert.deepEqual(Core.stickDirections(30, 30, 60), ['right', 'down'], 'A diagonal holds both');
+  assert.deepEqual(Core.stickDirections(40, 10, 60), ['right'], 'A slightly off-axis push stays a single direction');
+  assert.deepEqual(Core.stickDirections(0, 40, 60, { x: true, y: false }), [], 'A left-right stick ignores vertical motion');
+  assert.deepEqual(Core.stickDirections(40, 40, 60, { x: true, y: false }), ['right']);
+});
+
+test('tilt follows the screen as the phone rotates, measured from the starting pose', () => {
+  assert.deepEqual(Core.screenTilt(10, 20, 0), { x: 20, y: 10 });
+  assert.deepEqual(Core.screenTilt(10, 20, 90), { x: 10, y: 20 });
+  assert.deepEqual(Core.screenTilt(10, 20, 270), { x: -10, y: -20 });
+  assert.deepEqual(Core.screenTilt(10, 20, -90), { x: -10, y: -20 }, 'Negative angles are normalised');
+  const rest = { x: 3, y: 40 };
+  assert.deepEqual(Core.tiltAmounts({ x: 5, y: 40 }, rest), {}, 'Small wobbles do nothing');
+  assert.deepEqual(Core.tiltAmounts({ x: 40, y: 40 }, rest), { right: 1 });
+  const half = Core.tiltAmounts({ x: 3 - 13, y: 40 }, rest).left;
+  assert.ok(half > 0.4 && half < 0.6, 'A gentle tilt steers gently');
+  assert.deepEqual(Core.tiltAmounts({ x: 3, y: 70 }, rest), {}, 'Steering ignores forward tilt');
+  assert.deepEqual(Core.tiltAmounts({ x: 3, y: 70 }, rest, 'roll'), { down: 1 });
+  assert.deepEqual(Core.tiltAmounts({ x: 179, y: 0 }, { x: -179, y: 0 }), {}, 'Crossing ±180° is a 2° tilt, not 358°');
+});
+
+test('swipes: one clear direction or nothing', () => {
+  assert.equal(Core.swipeDirection(5, 3), null);
+  assert.equal(Core.swipeDirection(60, 5), 'right');
+  assert.equal(Core.swipeDirection(-4, -50), 'up');
+  assert.equal(Core.swipeDirection(40, 38), null, 'A diagonal is ambiguous');
+});
+
+test('touch profiles only name real controls, and phone settings are sanitised', () => {
+  const fs = require('node:fs'), path = require('node:path');
+  for (const game of Core.CATALOG) {
+    const profile = Core.touchProfile(game.id);
+    if (!Object.keys(profile).length) continue;
+    const source = fs.readFileSync(path.join(__dirname, '..', 'games', game.id, 'game.js'), 'utf8');
+    const has = id => source.includes(`'${id}'`); // Some games build their controls list, so look for the quoted id.
+    if (profile.tilt) {
+      assert.ok(['steer', 'roll'].includes(profile.tilt), game.id);
+      assert.ok(has('left') && has('right'), `${game.id} tilt needs left and right controls`);
+      if (profile.tilt === 'roll') assert.ok(has('up') && has('down'), `${game.id} roll needs up and down controls`);
+    }
+    if (profile.swipe) assert.ok(['left', 'right', 'up', 'down'].every(has), `${game.id} swipe needs four directions`);
+    if (profile.primary) assert.ok(has(profile.primary), `${game.id} primary control ${profile.primary}`);
+    for (const id of profile.leftThumb || []) assert.ok(has(id), `${game.id} left-thumb control ${id}`);
+  }
+  assert.deepEqual(Core.touchProfile('no-such-game'), {});
+  const clean = Core.sanitize({ haptics: false, tilt: ['sunset-sprint', 'sunset-sprint', 'mine-garden', 7] });
+  assert.equal(clean.haptics, false);
+  assert.deepEqual(clean.tilt, ['sunset-sprint'], 'Only tilt-capable games are kept, once');
+  assert.equal(Core.sanitize({}).haptics, true, 'Vibration is on unless turned off');
+});

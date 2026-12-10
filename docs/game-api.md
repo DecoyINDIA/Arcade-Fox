@@ -50,8 +50,20 @@ Each game lives in `games/<slug>/game.js`. The integrator generates `index.html`
 the shared runtime, card art, and the hub. Only edit your assigned game modules.
 
 For automation, runtime exposes `window.__arcade = { start(mode), state(), inspect(),
-step(seconds), pause(), resume() }` only when URL includes `?test=1`. `step` advances
+step(seconds), pause(), resume(), held() }` only when URL includes `?test=1`. `held()` lists
+the control ids currently held by any source (keys, touch pad, tilt). `step` advances
 simulation using fixed 1/60-second substeps; normal gameplay uses requestAnimationFrame.
+
+## Phone play
+
+On touch screens (`pointer: coarse`) starting a run switches the page to full-screen phone play:
+the board fills the screen, `controls` become a thumb pad (plain arrow controls become a thumb
+stick; labelled directions become a cross; everything else becomes round buttons under the right
+thumb, the first one large), fingers can slide between buttons, and Back pauses the run. Optional
+per-game tuning lives in `TOUCH` in `assets/core.js`: `tilt: 'steer' | 'roll'` offers tilt
+controls (saved per game), `swipe: true` turns a flick on the board into one direction press,
+`primary` picks the big button and `leftThumb` moves controls under the left thumb. Games need no
+code for any of this; they keep reading `api.input.down/pressed`.
 
 ## Optional enlarged board view
 

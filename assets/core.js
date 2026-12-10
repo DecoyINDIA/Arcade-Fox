@@ -1344,11 +1344,61 @@ if (typeof CanvasRenderingContext2D !== 'undefined' && CanvasRenderingContext2D.
   function dailyGame(day = dayKey()) { const games = CATALOG.filter(game => game.id !== 'candy-drop'); return games[hash(day) % games.length]; }
   function score(value) { return Number.isFinite(Number(value)) ? Math.max(0, Math.round(Number(value))) : 0; }
   function medal(value, thresholds) { return thresholds.reduce((count, threshold) => count + (value >= threshold ? 1 : 0), 0); }
-  function blank() { return { version: 1, games: {}, favorites: [], sound: true, last: null }; }
+  function blank() { return { version: 1, games: {}, favorites: [], sound: true, last: null, haptics: true, tilt: [] }; }
+  // How a game feels on a phone beyond the default thumb controls.
+  // steer: tilt left/right holds the left/right controls (held steering only). roll: tilt in any direction.
+  // swipe: a flick on the board presses one direction (turn-based grid movers that ignore taps).
+  // primary: the big button in the corner under the right thumb (default: the first action; null for none).
+  // leftThumb: controls that belong under the left thumb instead of the direction pad (flippers, lanes).
+  const TOUCH = {
+    'sunset-sprint': { tilt: 'steer', primary: 'gas' }, 'drift-circuit': { tilt: 'steer' },
+    'sail-sprint': { tilt: 'steer' }, 'harbor-rescue': { tilt: 'steer' }, 'rocket-landing': { tilt: 'steer' },
+    'lava-lift': { tilt: 'steer' }, 'prism-breaker': { tilt: 'steer' },
+    'marble-maze': { tilt: 'roll' }, 'treasure-diver': { tilt: 'roll' }, 'starfall': { tilt: 'roll' }, 'echo-dodge': { tilt: 'roll' },
+    'crate-escape': { swipe: true }, 'serpent-garden': { swipe: true },
+    'pocket-striker': { primary: 'shoot' }, 'neon-dojo': { primary: 'jab' }, 'downhill-dash': { tilt: 'steer', primary: 'tuck' },
+    'meteor-drift': { primary: 'shoot' }, 'pinball-grove': { leftThumb: ['left'], primary: 'right' },
+    'rhythm-rail': { leftThumb: ['lane0', 'lane1'], primary: null }, 'mirror-memory': { primary: null }
+  };
+  function touchProfile(id) { return TOUCH[id] || {}; }
+  // Thumb stick: the directions a finger offset (screen pixels, y down) holds. Eight-way, with a dead zone.
+  function stickDirections(dx, dy, radius, axes = { x: true, y: true }) {
+    const x = axes.x ? dx : 0, y = axes.y ? dy : 0, distance = Math.hypot(x, y);
+    if (!(distance >= radius * 0.28)) return [];
+    const out = [], lean = Math.cos(67.5 * Math.PI / 180) * distance;
+    if (x > lean) out.push('right'); else if (x < -lean) out.push('left');
+    if (y > lean) out.push('down'); else if (y < -lean) out.push('up');
+    return out;
+  }
+  // Device orientation in the screen's frame: x > 0 tilts the right edge down, y > 0 lowers the bottom edge.
+  function screenTilt(beta, gamma, angle = 0) {
+    switch (((Math.round(angle / 90) * 90) % 360 + 360) % 360) {
+      case 90: return { x: beta, y: gamma };
+      case 180: return { x: -gamma, y: -beta };
+      case 270: return { x: -beta, y: -gamma };
+      default: return { x: gamma, y: beta };
+    }
+  }
+  // How hard a tilt (degrees from the calibrated rest pose) pushes each way, 0..1. Small wobbles do nothing.
+  function tiltAmounts(tilt, rest, mode = 'steer', dead = 4, full = 22) {
+    const wrap = v => ((v + 540) % 360) - 180;
+    const amount = v => Math.max(0, Math.min(1, (Math.abs(v) - dead) / (full - dead)));
+    const x = wrap(tilt.x - rest.x), y = wrap(tilt.y - rest.y), out = {};
+    if (x > dead) out.right = amount(x); else if (x < -dead) out.left = amount(x);
+    if (mode === 'roll') { if (y > dead) out.down = amount(y); else if (y < -dead) out.up = amount(y); }
+    return out;
+  }
+  // A quick flick on the board: one direction, or null if the finger barely moved or went diagonal.
+  function swipeDirection(dx, dy, threshold = 28) {
+    if (Math.hypot(dx, dy) < threshold || Math.abs(Math.abs(dx) - Math.abs(dy)) < Math.min(Math.abs(dx), Math.abs(dy)) * 0.4) return null;
+    return Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
+  }
   function sanitize(data) {
     const out = blank();
     if (!data || typeof data !== 'object') return out;
     out.sound = data.sound !== false;
+    out.haptics = data.haptics !== false;
+    out.tilt = Array.isArray(data.tilt) ? [...new Set(data.tilt.filter(id => typeof id === 'string' && TOUCH[id]?.tilt))] : [];
     out.last = CATALOG.some(g => g.id === data.last) ? data.last : null;
     out.favorites = Array.isArray(data.favorites) ? [...new Set(data.favorites.filter(id => CATALOG.some(g => g.id === id)))] : [];
     for (const game of CATALOG) {
@@ -1416,5 +1466,5 @@ if (typeof CanvasRenderingContext2D !== 'undefined' && CanvasRenderingContext2D.
   const PUBLIC_ROOT = 'https://decoyindia.github.io/candy-drop/', APP_ORIGIN = 'https://appassets.androidplatform.net/';
   function publicUrl(url) { const page = String(url).replace(/[?#].*$/, ''); return page.startsWith(APP_ORIGIN) ? PUBLIC_ROOT + page.slice(APP_ORIGIN.length).replace(/^arcade\//, '') : page; }
   function href(game, prefix = '') { return game.id === 'candy-drop' ? prefix + 'index.html' : prefix + 'games/' + game.id + '/index.html'; }
-  return { CATALOG, STORAGE_KEY, hash, random, dayKey, dailyGame, score, medal, blank, sanitize, storage, browserStorage, href, publicUrl };
+  return { CATALOG, STORAGE_KEY, hash, random, dayKey, dailyGame, score, medal, blank, sanitize, storage, browserStorage, href, publicUrl, touchProfile, stickDirections, screenTilt, tiltAmounts, swipeDirection };
 });

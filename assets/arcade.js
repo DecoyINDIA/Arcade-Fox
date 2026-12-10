@@ -32,6 +32,9 @@
       let effects = [], shake = 0, toastRemaining = 0, soundOn = save.read().sound, audio = null;
       let lastDraw = 0, ending = null, beforePause = null, runNumber = 0;
       const actions = new Map(), mapping = new Map();
+      // Phone play state: fingers on the thumb pad, one-frame presses (swipes, accessible taps), tilt-held directions.
+      const fingers = new Map(), pulses = new Set(), tiltHeld = new Set(), tiltDebt = {};
+      let immersive = false, tiltOn = false, hapticsOn = save.read().haptics, tiltReading = null, tiltRest = null, lastBuzz = 0;
       const pointer = { x: w / 2, y: h / 2, down: false, pressed: false, released: false, inside: false, active: false };
       for (const control of config.controls) {
         actions.set(control.id, { sources: new Set(), pressed: false });
@@ -52,7 +55,9 @@
         game?.cancelInput?.();
         for (const item of actions.values()) { item.sources.clear(); item.pressed = false; }
         pointer.down = pointer.pressed = pointer.released = false;
-        for (const button of document.querySelectorAll('.control-button')) button.classList.remove('held');
+        for (const button of document.querySelectorAll('.control-button, .pad-button')) button.classList.remove('held');
+        fingers.clear(); pulses.clear(); tiltHeld.clear();
+        const knob = document.querySelector('.pad-knob'); if (knob) knob.style.transform = '';
       }
       function clearEdges() { for (const item of actions.values()) item.pressed = false; pointer.pressed = pointer.released = false; }
       function initAudio() {
@@ -119,7 +124,7 @@
           score(value) { const next = Core.score(value); if (points !== next) { points = next; $('score-value').textContent = fmt(points); } },
           hud, sound,
           toast(message) { $('toast').textContent = message; $('toast').classList.add('visible'); toastRemaining = 2.2; },
-          shake(value = 5) { if (!reducedMotion) shake = Math.min(16, Math.max(shake, value)); },
+          shake(value = 5) { if (!reducedMotion) shake = Math.min(16, Math.max(shake, value)); if (value >= 4) buzz(Math.min(45, value * 4)); },
           burst(x, y, color, count = 12) {
             if (reducedMotion) return;
             for (let i = 0; i < Math.min(count, 36) && effects.length < 180; i++) {
@@ -130,7 +135,7 @@
           end(result = {}) {
             if (state !== 'playing' || ending) return;
             points = Core.score(result.score === undefined ? points : result.score);
-            ending = result; state = 'ended'; resetInput();
+            ending = result; state = 'ended'; resetInput(); buzz([25, 60, 25]);
             if (pendingHud) { paintHud(pendingHud); pendingHud = null; }
             const previous = best();
             save.finish(config.id, points, config.medals, mode, day);
@@ -143,8 +148,8 @@
       }
       function start(nextMode = mode) {
         mode = nextMode === 'daily' ? 'daily' : 'classic'; day = Core.dayKey();
-        resetInput(); initAudio(); state = 'playing';
-        makeGame(); save.begin(config.id);
+        resetInput(); initAudio(); state = 'playing'; tiltRest = null;
+        makeGame(); save.begin(config.id); setImmersive(true);
         $('overlay').hidden = true; $('overlay').parentElement.classList.remove('has-overlay'); $('pause-button').disabled = false;
         $('pause-button').setAttribute('aria-label', 'Pause game'); $('pause-button').textContent = icon('pause');
         $('game-status').textContent = config.title + ' started. ' + (mode === 'daily' ? 'Daily challenge.' : 'Classic mode.');
@@ -168,7 +173,7 @@
         panel.append(list);
         const actionsRow = el('div', 'panel-actions');
         actionsRow.append(button(mode === 'daily' ? 'Play daily challenge  →' : 'Let’s play  →', 'button primary', () => start(mode)), button(mode === 'daily' ? 'Classic mode' : 'Daily challenge', 'button secondary', () => start(mode === 'daily' ? 'classic' : 'daily')));
-        panel.append(actionsRow); modeNote(panel); $('pause-button').disabled = true;
+        panel.append(actionsRow); phoneOptions(panel); modeNote(panel); $('pause-button').disabled = true;
       }
       function pause() {
         if (state !== 'playing') return;
@@ -176,14 +181,14 @@
         const panel = basePanel('TAKE YOUR TIME', 'Game paused', 'Your run is right where you left it.');
         const row = el('div', 'panel-actions');
         row.append(button('Keep playing  →', 'button primary', resume), button('Restart run', 'button secondary', () => start(mode)));
-        panel.append(row);
+        panel.append(row); phoneOptions(panel);
         const link = el('a', 'quiet-link', 'Back to the arcade'); link.href = '../../arcade.html'; panel.append(link);
         $('pause-button').textContent = icon('play'); $('pause-button').setAttribute('aria-label', 'Resume game');
         $('game-status').textContent = 'Game paused'; row.firstChild.focus({ preventScroll: true });
       }
       function resume() {
         if (state !== 'paused') return;
-        resetInput(); state = 'playing'; $('overlay').hidden = true; $('overlay').parentElement.classList.remove('has-overlay');
+        resetInput(); state = 'playing'; tiltRest = null; setImmersive(true); $('overlay').hidden = true; $('overlay').parentElement.classList.remove('has-overlay');
         $('pause-button').textContent = icon('pause'); $('pause-button').setAttribute('aria-label', 'Pause game');
         canvas.focus({ preventScroll: true }); lastTime = performance.now(); initAudio();
         $('game-status').textContent = 'Game resumed';
@@ -218,7 +223,8 @@
       }
       function tick(dt) {
         if (state !== 'playing') return;
-        elapsed += dt; game.update(dt); clearEdges();
+        applyTilt(); elapsed += dt; game.update(dt); clearEdges();
+        for (const id of pulses) action(id, 'pulse', false); pulses.clear();
         for (const particle of effects) { particle.x += particle.vx * dt; particle.y += particle.vy * dt; particle.vy += 120 * dt; particle.life -= dt; }
         effects = effects.filter(p => p.life > 0); shake = Math.max(0, shake - dt * 30);
         if (toastRemaining > 0) { toastRemaining -= dt; if (toastRemaining <= 0) $('toast').classList.remove('visible'); }
@@ -249,7 +255,8 @@
       canvas.addEventListener('pointermove', event => point(event));
       canvas.addEventListener('pointerup', event => { point(event); if (pointer.down) pointer.released = true; pointer.down = false; });
       canvas.addEventListener('pointercancel', () => { pointer.down = pointer.pressed = pointer.released = false; game?.cancelInput?.(); });
-      canvas.addEventListener('pointerleave', () => { pointer.inside = false; });
+      // A lifted finger also "leaves" the canvas; keep it inside so a quick tap still lands on the next frame.
+      canvas.addEventListener('pointerleave', event => { if (event.pointerType !== 'touch') pointer.inside = false; });
       canvas.addEventListener('contextmenu', event => event.preventDefault());
       const controls = $('controls');
       for (const control of config.controls) {
@@ -284,6 +291,7 @@
         returnToGame(event);
       });
       function fitFullscreen() {
+        layoutPhone();
         if (document.fullscreenElement !== $('game-shell')) return;
         const chrome = [...$('game-shell').children].filter(node => !node.classList.contains('stage')).reduce((height, node) => height + node.getBoundingClientRect().height, 0);
         $('game-shell').style.setProperty('--game-chrome', Math.ceil(chrome) + 'px');
@@ -309,6 +317,198 @@
       for (const node of $('game-shell').children) {
         if (!node.classList.contains('stage')) chromeObserver.observe(node);
       }
+      // ---- Phone play: on touch screens a run fills the screen, with controls under the thumbs. ----
+      // Direction controls become a thumb stick (plain arrows) or a labelled cross on the left;
+      // everything else becomes round buttons on the right. Fingers can slide between buttons.
+      // Phone play follows the finger: a touch screen, or a tap on a touch laptop; a mouse click keeps the page layout.
+      let touchInput = window.matchMedia('(pointer: coarse)').matches;
+      document.addEventListener('pointerdown', event => { if (event.pointerType !== 'pen') touchInput = event.pointerType === 'touch'; }, true);
+      const inApp = location.hostname === 'appassets.androidplatform.net';
+      const profile = Core.touchProfile(config.id);
+      const shell = $('game-shell'), stageEl = canvas.parentElement, toolbarEl = shell.querySelector('.game-toolbar');
+      const DIRS = ['left', 'right', 'up', 'down'], ARROWS = { left: '←', right: '→', up: '↑', down: '↓' };
+      const leftThumb = config.controls.filter(c => profile.leftThumb?.includes(c.id));
+      const dirControls = leftThumb.length ? [] : config.controls.filter(c => DIRS.includes(c.id));
+      const actionControls = config.controls.filter(c => !leftThumb.includes(c) && !dirControls.includes(c));
+      const primaryId = 'primary' in profile ? profile.primary : actionControls[0]?.id;
+      const useStick = dirControls.length >= 2 && dirControls.every(c => c.label.trim() === ARROWS[c.id]);
+      const stickAxes = { x: actions.has('left') && actions.has('right'), y: actions.has('up') && actions.has('down') };
+      tiltOn = !!profile.tilt && save.read().tilt.includes(config.id);
+      const pad = el('div', 'touch-pad'), leftCluster = el('div', 'pad-cluster pad-left'), rightCluster = el('div', 'pad-cluster pad-right');
+      pad.setAttribute('role', 'group'); pad.setAttribute('aria-label', 'Touch controls');
+      let stick = null, knob = null;
+      function padButton(control, cls) {
+        const node = el('button', 'pad-button' + (cls ? ' ' + cls : '') + (control.label.length > 6 ? ' wide' : ''), control.label);
+        node.type = 'button'; node.dataset.padControl = control.id; return node;
+      }
+      if (useStick) {
+        stick = el('div', 'pad-stick'); stick.dataset.axes = (stickAxes.x ? 'x' : '') + (stickAxes.y ? 'y' : '');
+        stick.setAttribute('aria-hidden', 'true'); knob = el('div', 'pad-knob'); stick.append(knob); leftCluster.append(stick);
+        // Screen readers get the four arrows as plain buttons instead of the stick.
+        for (const c of dirControls) { const node = padButton(c, 'sr-only'); node.setAttribute('aria-label', c.id); leftCluster.append(node); }
+      } else if (leftThumb.length) {
+        const row = el('div', 'pad-cross axes-x'); for (const c of leftThumb) row.append(padButton(c)); leftCluster.append(row);
+      } else if (dirControls.length) {
+        const cross = el('div', 'pad-cross axes-' + (stickAxes.x && stickAxes.y ? 'xy' : stickAxes.y || !stickAxes.x && (actions.has('up') || actions.has('down')) ? 'y' : 'x'));
+        for (const c of dirControls) { const node = padButton(c); node.dataset.dir = c.id; cross.append(node); }
+        leftCluster.append(cross);
+      }
+      // The main action sits last, in the corner where the right thumb rests.
+      const many = actionControls.length > 4;
+      for (const c of actionControls) if (many || c.id !== primaryId) rightCluster.append(padButton(c));
+      const primary = !many && actionControls.find(c => c.id === primaryId); if (primary) rightCluster.append(padButton(primary, 'primary'));
+      if (many) rightCluster.classList.add('many');
+      if (profile.tilt) pad.dataset.tilt = profile.tilt;
+      pad.append(leftCluster, rightCluster); shell.append(pad);
+      const exitButton = el('button', 'icon-button exit-play', '✕'); exitButton.type = 'button';
+      exitButton.setAttribute('aria-label', 'Leave full-screen play'); exitButton.title = 'Leave full-screen play';
+      exitButton.addEventListener('click', () => { pause(); setImmersive(false); });
+      shell.querySelector('.toolbar-buttons').append(exitButton);
+
+      function buzz(pattern, always = false) {
+        if (!hapticsOn || !(immersive || always) || !navigator.vibrate) return;
+        const now = performance.now(); if (now - lastBuzz < 70) return; lastBuzz = now;
+        try { navigator.vibrate(pattern); } catch (_) { /* Some browsers refuse vibration without a recent tap. */ }
+      }
+      function showHeld() { for (const node of pad.querySelectorAll('.pad-button')) node.classList.toggle('held', !!actions.get(node.dataset.padControl)?.sources.size); }
+      function holdOnly(pointerId, ids) {
+        const finger = fingers.get(pointerId); if (!finger) return;
+        const source = 'pad:' + pointerId;
+        for (const id of finger.held) if (!ids.includes(id)) action(id, source, false);
+        for (const id of ids) if (!finger.held.includes(id)) { action(id, source, true); buzz(9); }
+        finger.held = ids; showHeld();
+      }
+      function moveStick(event) {
+        const r = stick.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        const dx = stickAxes.x ? event.clientX - cx : 0, dy = stickAxes.y ? event.clientY - cy : 0;
+        const reachX = Math.max(0, r.width / 2 - 26), reachY = Math.max(0, r.height / 2 - 26);
+        knob.style.transform = `translate(${Math.max(-reachX, Math.min(reachX, dx))}px, ${Math.max(-reachY, Math.min(reachY, dy))}px)`;
+        holdOnly(event.pointerId, Core.stickDirections(dx, dy, Math.max(r.width, r.height) / 2, stickAxes).filter(id => actions.has(id)));
+      }
+      pad.addEventListener('pointerdown', event => {
+        const target = event.target.closest('.pad-stick, .pad-button');
+        if (!target || state !== 'playing') return;
+        event.preventDefault(); initAudio();
+        try { pad.setPointerCapture(event.pointerId); } catch (_) { /* Synthetic pointers cannot be captured. */ }
+        fingers.set(event.pointerId, { stick: target === stick, held: [] });
+        if (target === stick) moveStick(event); else holdOnly(event.pointerId, [target.dataset.padControl]);
+      });
+      pad.addEventListener('pointermove', event => {
+        const finger = fingers.get(event.pointerId); if (!finger) return;
+        if (finger.stick) { moveStick(event); return; }
+        const under = document.elementFromPoint(event.clientX, event.clientY)?.closest('.pad-button');
+        if (under && pad.contains(under) && !under.classList.contains('sr-only')) holdOnly(event.pointerId, [under.dataset.padControl]);
+      });
+      function releaseFinger(event) {
+        const finger = fingers.get(event.pointerId); if (!finger) return;
+        holdOnly(event.pointerId, []); fingers.delete(event.pointerId);
+        if (finger.stick) knob.style.transform = '';
+      }
+      for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) pad.addEventListener(name, releaseFinger);
+      pad.addEventListener('contextmenu', event => event.preventDefault());
+      // Keyboard and screen-reader activation (no pointer) presses the control for one frame.
+      pad.addEventListener('click', event => {
+        const node = event.target.closest('.pad-button');
+        if (node && event.detail === 0 && state === 'playing') pulse(node.dataset.padControl);
+      });
+      function pulse(id) { if (!actions.has(id)) return; action(id, 'pulse', true); pulses.add(id); }
+
+      // A flick on the board moves one step in games that walk a grid.
+      let swipe = null;
+      canvas.addEventListener('pointerdown', event => { if (profile.swipe && state === 'playing') swipe = { id: event.pointerId, x: event.clientX, y: event.clientY }; });
+      canvas.addEventListener('pointermove', event => {
+        if (!swipe || swipe.id !== event.pointerId) return;
+        const dir = Core.swipeDirection(event.clientX - swipe.x, event.clientY - swipe.y);
+        if (dir && actions.has(dir)) { pulse(dir); buzz(7); swipe = { id: event.pointerId, x: event.clientX, y: event.clientY }; }
+      });
+      for (const name of ['pointerup', 'pointercancel']) canvas.addEventListener(name, () => { swipe = null; });
+
+      // Tilt: proportional steering. A gentle tilt holds the control for part of each moment, a full tilt all the time.
+      function onOrientation(event) {
+        if (event.beta === null || event.gamma === null || event.beta === undefined) return;
+        tiltReading = Core.screenTilt(event.beta, event.gamma, screen.orientation?.angle ?? window.orientation ?? 0);
+      }
+      function listenTilt(on) {
+        window.removeEventListener('deviceorientation', onOrientation);
+        if (on) window.addEventListener('deviceorientation', onOrientation); else tiltReading = null;
+      }
+      if (tiltOn) listenTilt(true);
+      function applyTilt() {
+        const next = new Set();
+        if (tiltOn && tiltReading) {
+          if (!tiltRest) tiltRest = { ...tiltReading }; // However the phone is held when play starts is "straight ahead".
+          const amounts = Core.tiltAmounts(tiltReading, tiltRest, profile.tilt);
+          for (const id of DIRS) {
+            const amount = amounts[id] || 0;
+            tiltDebt[id] = amount ? (tiltDebt[id] || 0) + amount : 0;
+            if (amount >= 1 || tiltDebt[id] >= 1) { next.add(id); if (amount < 1) tiltDebt[id] -= 1; }
+          }
+        }
+        for (const id of DIRS) if (actions.has(id) && next.has(id) !== tiltHeld.has(id)) action(id, 'tilt', next.has(id));
+        tiltHeld.clear(); for (const id of next) tiltHeld.add(id);
+      }
+      async function setTilt(on, node) {
+        if (on && typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+          try { if (await DeviceOrientationEvent.requestPermission() !== 'granted') on = false; } catch (_) { on = false; }
+        }
+        tiltOn = on; tiltRest = null; listenTilt(on); pad.classList.toggle('tilt-on', on);
+        save.change(data => { data.tilt = data.tilt.filter(id => id !== config.id).concat(on ? [config.id] : []); });
+        if (on) setTimeout(() => {
+          if (tiltOn && !tiltReading) { setTilt(false, node); if (node) node.textContent = 'Tilt is not available on this device'; }
+        }, 1500);
+      }
+      pad.classList.toggle('tilt-on', tiltOn);
+      function toggleButton(label, value, change) {
+        const node = button('', 'button secondary phone-toggle', async () => {
+          value = !value; await change(value, node);
+          node.textContent = label(value); node.setAttribute('aria-pressed', String(value));
+        });
+        node.textContent = label(value); node.setAttribute('aria-pressed', String(value)); return node;
+      }
+      function phoneOptions(panel) {
+        if (!touchInput) return;
+        const row = el('div', 'phone-options');
+        if (profile.tilt) row.append(toggleButton(on => (profile.tilt === 'roll' ? 'Tilt to move: ' : 'Tilt to steer: ') + (on ? 'On' : 'Off'), tiltOn, (on, node) => setTilt(on, node)));
+        if (navigator.vibrate) row.append(toggleButton(on => 'Vibration: ' + (on ? 'On' : 'Off'), hapticsOn, on => { hapticsOn = on; save.change(data => { data.haptics = on; }); if (on) buzz(15, true); }));
+        if (row.childElementCount) panel.append(row);
+      }
+
+      function setImmersive(on) {
+        on = !!on && touchInput;
+        if (on === immersive) { layoutPhone(); return; }
+        immersive = on; document.body.classList.toggle('phone-play', on);
+        if (on) {
+          history.pushState({ arcadePlay: true }, '');
+          // Browsers hide their own bars in fullscreen; the Android app is already full screen.
+          if (!inApp && !document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
+        } else {
+          if (history.state?.arcadePlay) { ownBack = true; history.back(); }
+          if (document.fullscreenElement === document.documentElement) document.exitFullscreen().catch(() => {});
+        }
+        layoutPhone();
+      }
+      // Back (gesture, button or browser) pauses the run and steps out of full-screen play.
+      let ownBack = false;
+      window.addEventListener('popstate', () => { if (ownBack) { ownBack = false; return; } if (!immersive) return; immersive = false; pause(); document.body.classList.remove('phone-play'); layoutPhone(); });
+      function layoutPhone() {
+        if (!immersive) { stageEl.style.width = stageEl.style.height = ''; shell.classList.remove('pad-portrait', 'pad-landscape'); return; }
+        const vw = window.innerWidth, vh = window.innerHeight, portrait = vh > vw * 1.05;
+        shell.classList.toggle('pad-portrait', portrait); shell.classList.toggle('pad-landscape', !portrait);
+        // Sideways, the status line shares the toolbar row so the board gets every spare pixel.
+        const chrome = toolbarEl.getBoundingClientRect().height + (portrait ? $('game-hud').getBoundingClientRect().height : 0) + 6;
+        const [, , viewWidth, viewHeight] = view(), ratio = viewWidth / viewHeight;
+        // Upright, the board sits under the status line and the thumbs get the rest (at least 210px).
+        const boardHeight = portrait ? Math.min(vw / ratio, vh - chrome - 210) : Math.min(vh - chrome, vw / ratio);
+        const width = Math.max(120, boardHeight * ratio);
+        stageEl.style.width = Math.floor(width) + 'px'; stageEl.style.height = Math.floor(width / ratio) + 'px';
+        shell.style.setProperty('--pad-height', (portrait ? Math.max(0, Math.floor(vh - chrome - width / ratio)) : 0) + 'px');
+        pad.classList.remove('stacked');
+        const left = leftCluster.getBoundingClientRect(), right = rightCluster.getBoundingClientRect();
+        if (left.width && right.width && left.right + 10 > right.left && left.top < right.bottom) {
+          pad.classList.add('stacked'); pad.style.setProperty('--left-h', Math.ceil(left.height) + 'px');
+        }
+      }
+      screen.orientation?.addEventListener?.('change', () => { tiltRest = null; layoutPhone(); });
       $('help-button').addEventListener('click', () => { if (state === 'playing') pause(); $('instructions').open = true; $('instructions').scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth', block: 'nearest' }); });
       const rules = $('rules'); for (const rule of config.howTo) rules.append(el('li', '', rule));
       const keyList = $('key-list');
@@ -320,7 +520,7 @@
       canvas.setAttribute('aria-label', config.title + ' game area. Instructions and controls are below.');
       showMenu(); resize(); lastTime = performance.now(); requestAnimationFrame(frame);
       if (new URLSearchParams(location.search).get('test') === '1') {
-        window.__arcade = { start, pause, resume, state: () => ({ phase: state, mode, score: points, time: elapsed, best: best(), result: ending }), inspect: () => game.inspect ? game.inspect() : {}, step(seconds) { for (let t = 0; t < seconds && state === 'playing'; t += 1 / 60) tick(Math.min(1 / 60, seconds - t)); draw(); } };
+        window.__arcade = { start, pause, resume, state: () => ({ phase: state, mode, score: points, time: elapsed, best: best(), result: ending }), inspect: () => game.inspect ? game.inspect() : {}, held: () => [...actions].filter(([, a]) => a.sources.size).map(([id]) => id), step(seconds) { for (let t = 0; t < seconds && state === 'playing'; t += 1 / 60) tick(Math.min(1 / 60, seconds - t)); draw(); } };
       }
     }
   };
