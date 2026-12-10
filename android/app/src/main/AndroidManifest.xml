@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- No INTERNET permission: every game is bundled and served from the APK. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Short buzzes on button presses and hits (players can turn them off in any game's menu). -->
+    <uses-permission android:name="android.permission.VIBRATE" />
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"

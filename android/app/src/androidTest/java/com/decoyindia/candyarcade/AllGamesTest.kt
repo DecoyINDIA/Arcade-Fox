@@ -2,12 +2,14 @@ package com.decoyindia.candyarcade
 
 import android.content.Intent
 import android.os.SystemClock
+import android.view.InputDevice
 import android.view.MotionEvent
 import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ActivityScenario
 import androidx.test.platform.app.InstrumentationRegistry
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.junit.runners.Parameterized
@@ -44,12 +46,21 @@ class AllGamesTest(private val id: String, private val entry: String) {
             } else {
                 scenario.waitFor("document.readyState === 'complete' && !!window.__arcade && __arcade.state().phase === 'menu'")
                 scenario.tap("#overlay-panel .button.primary")
-                scenario.waitFor("__arcade.state().phase === 'playing'")
+                // A finger start means full-screen phone play with the thumb pad on screen. (One wait: the run
+                // is live from here, and fast games can end on their own if the test dawdles.)
+                scenario.waitFor("__arcade.state().phase === 'playing' && document.body.classList.contains('phone-play') && [...document.querySelectorAll('.pad-button:not(.sr-only), .pad-stick')].some(n => n.getBoundingClientRect().width >= 44)")
                 scenario.js("__arcade.step(0.5); 0")
                 assertEquals("$id still running after half a second", "\"playing\"", scenario.js("__arcade.state().phase"))
-                scenario.moveToState(Lifecycle.State.STARTED)
-                scenario.waitFor("__arcade.state().phase === 'paused'")
-                scenario.moveToState(Lifecycle.State.RESUMED)
+                // Fast games can end on their own while a busy emulator is still leaving the app; then replay and leave again.
+                for (attempt in 1..3) {
+                    scenario.moveToState(Lifecycle.State.STARTED)
+                    scenario.waitFor("['paused', 'ended'].includes(__arcade.state().phase)", detail = "JSON.stringify(__arcade.state())")
+                    val left = scenario.js("__arcade.state().phase")
+                    scenario.moveToState(Lifecycle.State.RESUMED)
+                    if (left == "\"paused\"") break
+                    assertTrue("$id ended on its own before every attempt to leave", attempt < 3)
+                    scenario.js("__arcade.start('classic'); __arcade.step(0.1); 0")
+                }
                 val recorded = scenario.js("JSON.parse(localStorage.getItem('candy-arcade-v1')).games['$id'].plays >= 1")
                 assertEquals("$id run recorded in storage", "true", recorded)
             }
@@ -67,13 +78,13 @@ fun ActivityScenario<MainActivity>.js(script: String): String {
     return result
 }
 
-fun ActivityScenario<MainActivity>.waitFor(condition: String, timeoutMs: Long = 20_000) {
+fun ActivityScenario<MainActivity>.waitFor(condition: String, timeoutMs: Long = 20_000, detail: String = "0") {
     val deadline = SystemClock.uptimeMillis() + timeoutMs
     while (SystemClock.uptimeMillis() < deadline) {
         if (js("(function(){ try { return !!($condition); } catch (_) { return false; } })()") == "true") return
         SystemClock.sleep(100)
     }
-    throw AssertionError("Timed out waiting for: $condition")
+    throw AssertionError("Timed out waiting for: $condition (${js(detail)})")
 }
 
 /** Sends a real finger tap to the centre of the element, as a player would. */
@@ -94,6 +105,13 @@ fun ActivityScenario<MainActivity>.tap(selector: String) {
     }
     val instrumentation = InstrumentationRegistry.getInstrumentation()
     val time = SystemClock.uptimeMillis()
-    instrumentation.sendPointerSync(MotionEvent.obtain(time, time, MotionEvent.ACTION_DOWN, screenX, screenY, 0))
-    instrumentation.sendPointerSync(MotionEvent.obtain(time, time + 50, MotionEvent.ACTION_UP, screenX, screenY, 0))
+    instrumentation.sendPointerSync(finger(time, time, MotionEvent.ACTION_DOWN, screenX, screenY))
+    instrumentation.sendPointerSync(finger(time, time + 50, MotionEvent.ACTION_UP, screenX, screenY))
+}
+
+/** A touchscreen finger event (the plain MotionEvent.obtain reports an unknown tool, which pages see as a mouse). */
+private fun finger(down: Long, at: Long, action: Int, x: Float, y: Float): MotionEvent {
+    val properties = MotionEvent.PointerProperties().apply { id = 0; toolType = MotionEvent.TOOL_TYPE_FINGER }
+    val coords = MotionEvent.PointerCoords().apply { this.x = x; this.y = y; pressure = 1f; size = 1f }
+    return MotionEvent.obtain(down, at, action, 1, arrayOf(properties), arrayOf(coords), 0, 0, 1f, 1f, 0, 0, InputDevice.SOURCE_TOUCHSCREEN, 0)
 }

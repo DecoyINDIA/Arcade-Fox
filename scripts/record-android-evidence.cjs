@@ -6,7 +6,7 @@ const path = require('node:path');
 
 const LEDGER = path.resolve(__dirname, '../production/android-ledger.json');
 // What a passing AllGamesTest case proves for a game on the shared arcade runtime.
-const RUNTIME_EVIDENCE = { android_launch: 'verified', touch: 'start-tap verified', lifecycle: 'pause-on-leave verified', persistence: 'run recorded' };
+const RUNTIME_EVIDENCE = { android_launch: 'verified', touch: 'finger start + thumb pad on screen verified', lifecycle: 'pause-on-leave verified', persistence: 'run recorded' };
 // Candy Drop has its own legacy runtime; the suite only proves it loads without errors.
 const LEGACY_EVIDENCE = { android_launch: 'verified' };
 

@@ -29,6 +29,21 @@ class AppShellTest {
     }
 
     @Test
+    fun backPausesPhonePlayAndStaysInTheGame() {
+        val url = "https://${LinkPolicy.HOST}/games/sunset-sprint/index.html?test=1"
+        val intent = Intent(context, MainActivity::class.java).putExtra(MainActivity.EXTRA_URL, url)
+        ActivityScenario.launch<MainActivity>(intent).use { scenario ->
+            scenario.waitFor("!!window.__arcade && __arcade.state().phase === 'menu'")
+            scenario.tap("#overlay-panel .button.primary")
+            scenario.waitFor("__arcade.state().phase === 'playing' && document.body.classList.contains('phone-play')")
+            scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+            scenario.waitFor("__arcade.state().phase === 'paused' && !document.body.classList.contains('phone-play')")
+            assertTrue(scenario.js("location.href").contains("sunset-sprint"))
+            assertEquals("true", scenario.js("!!navigator.vibrate"))
+        }
+    }
+
+    @Test
     fun scoresSurviveClosingTheApp() {
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             scenario.waitFor("!!window.ArcadeCore")
