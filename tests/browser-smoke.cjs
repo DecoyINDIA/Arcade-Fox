@@ -89,7 +89,8 @@ async function loadGame(page, slug, options = {}) {
   }
   // Phones start with a finger, which is what switches a run to full-screen phone play.
   const play = page.locator('#overlay-panel .button.primary');
-  if (await page.evaluate(() => matchMedia('(pointer: coarse)').matches)) await play.tap(); else await play.click();
+  // maxTouchPoints follows the test context; Chromium's (pointer: coarse) can change after CDP touch input.
+  if (await page.evaluate(() => navigator.maxTouchPoints > 0)) await play.tap(); else await play.click();
   await assertPhase(page, 'playing');
   await step(page, 0); // Exercise the initial draw immediately, without advancing the simulation.
 }
