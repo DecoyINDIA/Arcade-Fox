@@ -7,6 +7,10 @@ plugins {
 val repoRoot = rootProject.projectDir.parentFile
 val arcadeAssets = layout.buildDirectory.dir("generated/arcadeAssets")
 
+// The Xolver download is signed with a local key kept out of Git (android/.signing/).
+val websiteKeystore = rootProject.file(".signing/website.p12")
+val websitePassword = rootProject.file(".signing/website.password")
+
 val prepareArcadeAssets by tasks.registering(Exec::class) {
     description = "Copies the offline game payload and writes its integrity manifest."
     workingDir = repoRoot
@@ -34,9 +38,20 @@ android {
 
     sourceSets["main"].assets.srcDir(arcadeAssets)
 
+    if (websiteKeystore.isFile && websitePassword.isFile) {
+        signingConfigs.create("website") {
+            storeFile = websiteKeystore
+            storeType = "PKCS12"
+            storePassword = websitePassword.readText().trim()
+            keyPassword = storePassword
+            keyAlias = "candy-arcade-website"
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.findByName("website")
         }
     }
     compileOptions {
