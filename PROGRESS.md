@@ -2,6 +2,38 @@
 
 Running log for whoever picks this up next. Newest session first.
 
+## 2026-12-10 (later): phone-native controls
+
+### Asked
+Keep both Android apps but merge the web-hub one to `main`; make every game feel like a native phone game (thumb controls, tilt for racing, etc.), and check all games.
+
+### Done (on `main`, not pushed)
+- Merged `android-webhub-shell` into `main` (`fdb9f24`). `android-foundation` stays on its own branch, untouched.
+- **Audit** (`scripts/audit-touch.cjs`): before this work, a landscape phone could not show the board and the controls together in any game (controls sat under the board, below the fold), and tapping the board did nothing in 39 of 99 games (mostly action games, where buttons are the right input; the puzzle ones are BACKLOG 8). Also found and fixed a runtime bug: a quick tap on the board was dropped because lifting the finger fired `pointerleave` first.
+- **Phone play** (shared runtime, all 99 runtime games, no per-game code): starting a run with a finger goes full screen. Board on top, controls under the thumbs:
+  - arrow controls → thumb stick (8-way, dead zone; single-axis pill for left/right-only games); labelled directions → cross; actions → round buttons on the right, main action biggest and in the corner;
+  - two thumbs at once, fingers slide between buttons, short vibration on presses/hits/game over (toggle, saved);
+  - **tilt to steer** in 8 driving/steering games and **tilt to move** in 4 rolling games (toggle per game, off by default, recalibrates to however the phone is held at start, gentle tilt = gentle steering); iOS permission prompt handled;
+  - **swipe** on the board for Crate Escape and Serpent Garden;
+  - Back (gesture/button) pauses and leaves full screen instead of leaving the game; ✕ button does the same;
+  - upright and sideways layouts; status line moves into the top bar sideways.
+  - A mouse click still gets the normal page (a touch laptop gets phone play only when tapped).
+- Per-game tuning lives in one table, `TOUCH` in `assets/core.js`; documented in `docs/game-api.md`.
+- Android: added the `VIBRATE` permission (normal permission, no prompt). The emulator suite now taps with real finger events (the old taps reported an unknown tool, which pages treat as a mouse), checks that every game enters phone play with its thumb pad on screen, and a new test checks Back pauses phone play and stays in the game. **105/105 passed** on `candy_arcade_api36`; ledger updated.
+- Emulator runs surfaced two runtime fixes: re-fitting phone play inside the resize observer caused "ResizeObserver loop" console errors (now deferred to the next frame), and pad buttons no longer use backdrop blur (costly on low-end GPUs).
+- Results: 396 unit tests, 210/210 browser checks, `verify-all` clean, Android 105/105.
+- Tests: unit tests for stick/tilt/swipe math, the touch table, and saved settings. Browser: every game now runs a phone-controls check (pad on screen, targets ≥ 44 px, no overlaps, real touch holds and releases); plus multi-touch/slide/vibration/Back/leave, tilt and swipe tests. `SMOKE_ONLY=<regex>` runs a subset.
+
+### Decisions and why
+- Phone play is triggered by the input used to start (finger vs mouse), not by screen size: touch laptops and desktop testing keep the page layout.
+- Tilt is opt-in: surprise steering from how someone happens to hold the phone is worse than none.
+- Controls overlay the board's edges sideways, like native games, instead of shrinking the board.
+
+### Next 3 steps
+1. Push `main` (deploys Pages) once you're happy; then CI runs the Android emulator suite for the first time on GitHub.
+2. Try it on a real phone (tilt sensitivity, vibration strength, thumb reach) and tune `tiltAmounts` dead zone / full-tilt angles.
+3. Tap-to-select for the puzzle boards that still ignore taps (BACKLOG 8).
+
 ## 2026-12-10
 
 ### State at start
