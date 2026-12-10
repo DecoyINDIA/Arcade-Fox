@@ -3,3 +3,8 @@ node_modules/
 test-results/
 playwright-report/
 *.log
+android/.gradle/
+android/.kotlin/
+android/build/
+android/app/build/
+android/local.properties
