@@ -58,6 +58,11 @@ test('refuses unsafe output and symlinked sources', t => {
   const { root, output } = fixture(t);
   assert.throws(() => prepare(root, root, catalog), /Output must/);
   fs.unlinkSync(path.join(root, 'assets/art/game-1.svg'));
-  fs.symlinkSync('game-2.svg', path.join(root, 'assets/art/game-1.svg'));
+  try { fs.symlinkSync('game-2.svg', path.join(root, 'assets/art/game-1.svg')); }
+  catch (err) {
+    // Windows without Developer Mode cannot create symlinks; the output check above still ran.
+    if (err.code === 'EPERM') { t.skip('symlinks need elevated rights on this platform'); return; }
+    throw err;
+  }
   assert.throws(() => prepare(root, output, catalog), /Symlink/);
 });
