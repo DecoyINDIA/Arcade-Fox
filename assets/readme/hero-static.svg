@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-labelledby="title desc">
+<title id="title">Arcade Fox — Play in your own time</title><desc id="desc">Editorial arcade poster in ink and orange, with a geometric fox illustration and a slow looping highlight.</desc>
+<defs><clipPath id="panel"><rect x="0" y="0" width="960" height="420" rx="18"/></clipPath><clipPath id="fox"><path d="M598 100 696 133 779 91 795 242 739 294 695 328 640 288 583 230Z"/></clipPath><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#343838" stroke-width="1"/></pattern><linearGradient id="sweep"><stop stop-color="#ffe5ad" stop-opacity="0"/><stop offset=".5" stop-color="#ffe5ad" stop-opacity=".6"/><stop offset="1" stop-color="#ffe5ad" stop-opacity="0"/></linearGradient></defs>
+
+<g clip-path="url(#panel)"><rect width="960" height="420" fill="#15191a"/><rect x="520" width="440" height="420" fill="url(#grid)" opacity=".5"/><path d="M520 0V420" stroke="#3a3e3b"/>
+<path d="M42 44H918M42 376H918" stroke="#555750" stroke-width="1"/>
+<g font-family="monospace" font-size="15" letter-spacing="2" fill="#a9b0a7"><text x="42" y="31">INDEPENDENT ARCADE</text><text x="918" y="31" text-anchor="end">01 / THE COLLECTION</text><text x="42" y="400">100 GAMES / 8 GENRES</text><text x="918" y="400" text-anchor="end">BUILT FOR THE WEB</text></g>
+<g fill="#f5eee1" font-family="Arial,Helvetica,sans-serif" font-weight="800" letter-spacing="-4"><text x="39" y="157" font-size="83">ARCADE</text><text x="39" y="249" font-size="112" fill="#ef9153">FOX.</text></g>
+<path d="M44 276H420" stroke="#ef9153" stroke-width="2"/>
+<text x="42" y="310" font-family="Arial,Helvetica,sans-serif" font-size="23" fill="#f5eee1">Play in your own time.</text><text x="42" y="338" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#a9b0a7">Original games. A small, shared web engine.</text>
+<g fill="none" stroke="#72786b" stroke-width="1"><circle cx="696" cy="210" r="150"/><circle cx="696" cy="210" r="130" stroke-dasharray="2 7"/><path d="M696 52V66M696 354V368M538 210H552M840 210H854"/></g>
+<circle class="orbit" cx="696" cy="210" r="125.573" fill="none" stroke="#ef9153" stroke-width="4" stroke-linecap="round"/>
+<g stroke="#15191a" stroke-width="2" stroke-linejoin="round"><path d="M598 100 696 133 779 91 795 242 739 294 695 328 640 288 583 230Z" fill="#ef9153"/><path d="M598 100 626 187 696 133Z" fill="#b95932"/><path d="M779 91 757 184 696 133Z" fill="#ffc277"/><path d="M583 230 626 187 695 328 640 288Z" fill="#cc683b"/><path d="M795 242 757 184 695 328 739 294Z" fill="#faab64"/><path d="M626 187 696 133 757 184 695 328Z" fill="#ec8650"/><path d="M583 230 650 234 695 328 640 288Z" fill="#f5eee1"/><path d="M795 242 740 234 695 328 739 294Z" fill="#dcd1bb"/><path d="M677 291 712 291 695 328Z" fill="#292d2c"/></g>
+
+<path d="M629 205 652 219 640 222ZM760 205 737 219 749 222Z" fill="#252927"/>
+<g fill="#a9b0a7" font-family="monospace" font-size="12"><text x="546" y="64">FIG. A</text><text x="900" y="348" text-anchor="end">FOX / STUDY 01</text></g></g></svg>
