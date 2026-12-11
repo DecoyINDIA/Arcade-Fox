@@ -1,230 +1,166 @@
 <p align="center">
   <a href="https://decoyindia.github.io/Arcade-Fox/arcade.html">
-    <img src="assets/brand/hero-title-sequence.gif" alt="Arcade Fox — Metamorphic Title Sequence (2x2 Atom to Origami Fox to Penrose Multiverse)" width="920">
+    <img src="assets/brand/hero-exhibition.gif" alt="Arcade Fox Black Label Art Edition — Monumental 16:10 optical aperture framing the tilted -8 degree 2x2 mint seal and 100 playable Canvas2D worlds" width="920">
   </a>
 </p>
 
-<p align="center">
-  <a href="https://decoyindia.github.io/Arcade-Fox/arcade.html"><strong>Arcade Hub (100) ↗</strong></a>
-  &nbsp;·&nbsp;
-  <a href="https://decoyindia.github.io/Arcade-Fox/index.html"><strong>Candy Drop ↗</strong></a>
-  &nbsp;·&nbsp;
-  <a href="https://github.com/DecoyINDIA/Arcade-Fox/releases"><strong>Android APK ↗</strong></a>
-  &nbsp;·&nbsp;
-  <a href="https://xolver.in/products/arcade-fox/"><strong>Xolver ↗</strong></a>
-  &nbsp;·&nbsp;
-  <a href="https://decoyindia.github.io/Arcade-Fox/portal.html"><strong>Sound &amp; PRNG Portal ↗</strong></a>
-</p>
+<details>
+<summary>Static exhibition plate &amp; frame notes — Hero Poster</summary>
 
 <p align="center">
-  <a href="https://decoyindia.github.io/Arcade-Fox/arcade.html">
-    <img src="assets/brand/kinetic-manifesto.svg" alt="Play in 0 ms, 0 KB dependencies, 100 games, 8 wings, 00:00 UTC daily seeds" width="920">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/hero-poster-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/brand/hero-poster-light.png">
+  <img src="assets/brand/hero-poster-dark.png" alt="Arcade Fox Black Label Art Edition static exhibition poster showing 100 games, 8 cultural chapters, 35 focus crops, 12 tilt and 2 swipe profiles, and 305 bundled Android assets" width="920">
+</picture>
+</p>
+
+**Monograph No. 01 · Black Label Art Edition.** 100 zero-dependency HTML5 Canvas2D games (99 modular cabinets + 1 standalone 2024 founding classic) unified on a `960×600` optical stage with `FNV-1a` + `Mulberry32` daily seeds, synthesized Web Audio, and offline Android packaging.
+
+</details>
+
+<p align="center">
+  <strong><a href="https://decoyindia.github.io/Arcade-Fox/arcade.html">Arcade Hub (100)</a></strong>
+  &nbsp;&middot;&nbsp;
+  <strong><a href="https://decoyindia.github.io/Arcade-Fox/index.html">Candy Drop (2024)</a></strong>
+  &nbsp;&middot;&nbsp;
+  <strong><a href="https://decoyindia.github.io/Arcade-Fox/portal.html">Sound &amp; PRNG Portal</a></strong>
+  &nbsp;&middot;&nbsp;
+  <strong><a href="https://github.com/DecoyINDIA/Arcade-Fox/releases">Releases</a></strong>
+  &nbsp;&middot;&nbsp;
+  <a href="docs/ABOUT.md">Design Chronicle</a>
+</p>
+
+> *From one 2024 Candy Drop loop to ninety-nine modular Canvas2D cabinets—authored on a single `960×600` optical stage without frameworks, bundlers, trackers, or external media downloads.*
+
+---
+
+## I. Identity & Provenance — *From Candy Drop to 100 Worlds*
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/provenance-plate-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/brand/provenance-plate-light.png">
+  <img src="assets/brand/provenance-plate-dark.png" alt="Provenance Archive Plate II contrasting 01 standalone Candy Drop (2024, index.html) with 99 modular Arcade.mount cabinets (assets/arcade.js)" width="920">
+</picture>
+</p>
+
+Arcade Fox began in late 2024 with a single HTML document: [**Candy Drop**](https://decoyindia.github.io/Arcade-Fox/index.html) (`index.html`). Rather than folding that founding game into an abstraction layer, `index.html` remains untouched as a standalone full-viewport HTML5 Canvas2D loop—complete with its own starfield, combo multiplier physics, four-waveform Web Audio synth (`sine`, `triangle`, `sawtooth`, `square`), legacy `candydrop_best` key bridged into `ArcadeCore.browserStorage()` (medals `1,000` · `3,000` · `6,000`), and a top `#legacy-nav` bar linking directly into `arcade.html`.
+
+Around that origin grew **99 modular worlds** inside `games/<slug>/game.js`, each mounted through `assets/arcade.js` into a canonical `960×600` stage and paired with **100** procedural `600×380` vector cabinet cards under `assets/art/`. The approved brand mark—a tilted (`-8°`) electric-mint (`#c0f791`) square enclosing four dark-ink (`#172019`) rounded tiles—anchors both the web hub and the Android launcher icon.
+
+---
+
+## II. Selected Works — *Curated Exhibits*
+
+Three primary works captured directly from live headless Chromium (`?test=1` via `window.__arcade.step()`) without post-processing filters, followed by three curatorial notes illustrating the collection’s mechanical breadth.
+
+### Exhibit I · [Prism Breaker](https://decoyindia.github.io/Arcade-Fox/games/prism-breaker/index.html) *(Cat. 066 · Action · Brick breaker)*
+
+<p align="center">
+  <a href="https://decoyindia.github.io/Arcade-Fox/games/prism-breaker/index.html">
+    <img src="assets/brand/exhibit-prism-breaker.gif" alt="Exhibit I: Prism Breaker live 960x600 Canvas2D capture showing paddle rebound angles, two-hit striped prisms, and falling capsule drops" width="920">
   </a>
 </p>
 
-<p align="center">
-  <sub>Static identity fallback: <a href="assets/brand/arcade-fox-banner.svg">Vector Banner (SVG)</a> · All game artwork runs natively on HTML5 Canvas2D with zero external dependencies.</sub>
-</p>
-
----
-
-## I · One Hundred Micro-Worlds, Zero Bloat
-
-**Arcade Fox** is a collection of **100 handcrafted, dependency-free games** built directly on open web standards—HTML5 Canvas2D, ECMAScript, and the Web Audio API. There is no bundler, no React or Phaser runtime, no telemetry, and no network requirement once cached or installed on Android.
-
-Open [arcade.html](https://decoyindia.github.io/Arcade-Fox/arcade.html) in any browser, double-click it locally over `file://`, or install the **signed offline Android app** (`com.decoyindia.arcadefox`) with 305 bundled game assets (plus its generated `catalog.json` manifest) embedded inside the APK.
-
-<p align="center">
-  <img src="assets/brand/gameplay-reel.gif" alt="Authentic 960x600 Gameplay Reel: Sunset Sprint, Starfall, Orbit Guard, Merge Lab, Neon Dojo, and Boomerang Bay" width="920">
-</p>
-
-<p align="center">
-  <sub><em>Six live <code>960×600</code> game engines captured directly from headless Chromium using deterministic <code>window.__arcade.step()</code> inputs—zero mockups.</em></sub>
-</p>
-
----
-
-## II · Computational Identity & Mechanical Sculpture
-
-The approved Arcade Fox mark—a tilted (`-8°`) electric-mint square holding four rounded obsidian tiles—acts as the geometric atom of the brand. Its four tiles unfold into an eight-facet origami fox, resolve through impossible Penrose projections, and re-emerge through pure mathematical systems:
-
-<p align="center">
-  <img src="assets/brand/moire-epicycle-fox.gif" alt="Left: Optical Moire Negative-Space Fox Grating. Right: 36-Harmonic DFT Fourier Epicycle Drawing Machine" width="920">
-</p>
-
-| Left Study · Optical Moiré Interference | Right Study · DFT Fourier Epicycles |
-| :--- | :--- |
-| A static background slit grating interferes with a phase-shifted electric-mint grating masked inside a leaping fox silhouette—rendering form purely out of negative-space motion. | A 36-harmonic Discrete Fourier Transform (`Σ c_k · e^(i·2πkt)`) decomposed from a 128-point closed fox contour, traced live by rotating complex phasor circles. |
-
-<p align="center">
-  <img src="assets/brand/cabinet-sculpture.gif" alt="Exploded Isometric Arcade Cabinet Sculpture with Live 8-Wing Voronoi Display, Tactile 2x2 Keyswitches, and Logic PCB" width="920">
-</p>
-
----
-
-## III · Eight Wings, Eight Motion Languages
-
-Rather than reskinning one template a hundred times, each wing of Arcade Fox obeys its own mechanical physics—parry hit-stops, drift slip angles, billiard reflections, orbital pulses, tile merges, 3D disc flips, aerodynamic boomerang loops, and combo drops:
-
-<p align="center">
-  <img src="assets/brand/genre-choreography.gif" alt="Eight Distinct Motion Languages Across Action, Racing, Sports, Strategy, Puzzle, Tabletop, Timing, and Original Wings" width="920">
-</p>
-
-| Wing | Cabinets | Signature Motion Language | Directory |
-| :--- | :---: | :--- | :--- |
-| **Action Sector** | **19** | Parry arcs, 3-frame hit-stop freeze, directional dashes, and momentum recoil. | [Action ↓](#wing-action) |
-| **Velocity Raceway** | **5** | Perspective apex lines, counter-steer slip angles, and slipstream acceleration. | [Racing ↓](#wing-racing) |
-| **Champions Arena** | **13** | Parabolic ballistics, two-wall bank reflections, and surface-friction deceleration. | [Sports ↓](#wing-sports) |
-| **Tactical Command** | **12** | Hexagonal pulse propagation, turret tracking sweeps, and grid resource flow. | [Strategy ↓](#wing-strategy) |
-| **Logic Sanctum** | **30** | Sliding tile merges, rotating laser reflections, and provable topological paths. | [Puzzle ↓](#wing-puzzle) |
-| **Parlor & Tabletop** | **8** | 3D foreshortened disc flips, domino cascades, and edge-freedom matching. | [Tabletop ↓](#wing-tabletop) |
-| **Rhythm & Reflex** | **12** | Clockwise boomerang return curves, pendulum momentum, and four-rail beat sync. | [Timing ↓](#wing-timing) |
-| **The Genesis Vault** | **1** | The 2024 founding classic: falling sweets, ticking bombs, and combo streaks. | [Original ↓](#wing-original) |
-
----
-
-## IV · Curated Standout Cabinets
-
-Eight signature titles spanning every mechanical wing. Every illustration below is drawn directly from `assets/art/`:
-
-| Artwork | Title & Specification |
-| :---: | :--- |
-| <a href="https://decoyindia.github.io/Arcade-Fox/games/sunset-sprint/index.html"><img src="assets/art/sunset-sprint.svg" alt="Sunset Sprint procedural card art" width="190"></a> | [**Sunset Sprint**](https://decoyindia.github.io/Arcade-Fox/games/sunset-sprint/index.html) · *Racing* (Racing, 1–2 min)<br>*Chase the horizon. Beat the clock.* — 6 km horizon racer with traffic drafting, emergency braking, and 1.5 km checkpoint gates.<br>**Controls:** **←** (`←` or `A`) · **→** (`→` or `D`) · **Brake** (`↓` or `S`) · **Gas** (`↑` or `W`) · **Boost** (`Space` or `ShiftLeft`)<br>**Medals:** Bronze **1,000** · Silver **2,400** · Gold **3,500** |
-| <a href="https://decoyindia.github.io/Arcade-Fox/games/starfall/index.html"><img src="assets/art/starfall.svg" alt="Starfall procedural card art" width="190"></a> | [**Starfall**](https://decoyindia.github.io/Arcade-Fox/games/starfall/index.html) · *Space shooter* (Action, 2–3 min)<br>*A small ship. A very big mission.* — Four escalating alien formations culminating in a sector-five mothership with EMP pulses.<br>**Controls:** **←** (`←` or `A`) · **→** (`→` or `D`) · **↑** (`↑` or `W`) · **↓** (`↓` or `S`) · **Pulse ◉** (`Space` or `X`)<br>**Medals:** Bronze **1,600** · Silver **4,000** · Gold **7,000** |
-| <a href="https://decoyindia.github.io/Arcade-Fox/games/neon-dojo/index.html"><img src="assets/art/neon-dojo.svg" alt="Neon Dojo procedural card art" width="190"></a> | [**Neon Dojo**](https://decoyindia.github.io/Arcade-Fox/games/neon-dojo/index.html) · *Fighting* (Action, 1–3 min)<br>*Read the rival. Land the counter.* — Three-bout rooftop duel against rivals like Red Fox, balancing stamina, parry windows, and sweeps.<br>**Controls:** **←** (`←` or `A`) · **→** (`→` or `D`) · **Jump** (`Space` or `↑` or `W`) · **Jab** (`J` or `Z`) · **Kick** (`K` or `X`) · **Guard** (`L` or `C` or `ShiftLeft`)<br>**Medals:** Bronze **1,000** · Silver **3,000** · Gold **5,000** |
-| <a href="https://decoyindia.github.io/Arcade-Fox/games/orbit-guard/index.html"><img src="assets/art/orbit-guard.svg" alt="Orbit Guard procedural card art" width="190"></a> | [**Orbit Guard**](https://decoyindia.github.io/Arcade-Fox/games/orbit-guard/index.html) · *Strategy* (Strategy, 3–5 min)<br>*Build smart. Hold the final wave.* — Eight-wave reactor defense across Pulse, Frost, and Nova turret pads with upgrade economy.<br>**Controls:** **← Pad** (`←` or `A`) · **Pad →** (`→` or `D`) · **Type** (`T`) · **Build** (`B` or `Space`) · **Upgrade** (`U`) · **Sell** (`X`) · **Launch** (`N`)<br>**Medals:** Bronze **2,500** · Silver **6,500** · Gold **10,000** |
-| <a href="https://decoyindia.github.io/Arcade-Fox/games/merge-lab/index.html"><img src="assets/art/merge-lab.svg" alt="Merge Lab procedural card art" width="190"></a> | [**Merge Lab**](https://decoyindia.github.io/Arcade-Fox/games/merge-lab/index.html) · *Number puzzle* (Puzzle, At your pace)<br>*Make room for your next big idea.* — Warm-paper 2048 synthesis with exact single-move undo and score banking.<br>**Controls:** **←** (`←` or `A`) · **↑** (`↑` or `W`) · **↓** (`↓` or `S`) · **→** (`→` or `D`) · **Undo ↶** (`U` or `Z`) · **Bank score** (`F`)<br>**Medals:** Bronze **1,200** · Silver **4,000** · Gold **12,000** |
-| <a href="https://decoyindia.github.io/Arcade-Fox/games/boomerang-bay/index.html"><img src="assets/art/boomerang-bay.svg" alt="Boomerang Bay procedural card art" width="190"></a> | [**Boomerang Bay**](https://decoyindia.github.io/Arcade-Fox/games/boomerang-bay/index.html) · *Returning throws* (Timing, 1 min)<br>*Find the curve. Time the return.* — Clockwise curved throws threading numbered targets 1 → 2 → 3 before catching on return.<br>**Controls:** **Aim ↶** (`←` or `A`) · **Aim ↷** (`→` or `D`) · **Throw / Catch** (`Space`)<br>**Medals:** Bronze **900** · Silver **2,400** · Gold **4,000** |
-| <a href="https://decoyindia.github.io/Arcade-Fox/games/mini-golf-club/index.html"><img src="assets/art/mini-golf-club.svg" alt="Mini Golf Club procedural card art" width="190"></a> | [**Mini Golf Club**](https://decoyindia.github.io/Arcade-Fox/games/mini-golf-club/index.html) · *Physics* (Sports, 4–6 min)<br>*Six holes. One perfect little round.* — Six-hole physics course with bank-wall rebounds, sand drag, water penalties, and green friction.<br>**Controls:** **Aim ↶** (`←` or `A`) · **Aim ↷** (`→` or `D`) · **Power +** (`↑` or `W`) · **Power −** (`↓` or `S`) · **Putt** (`Space`) · **Tee +1** (`R`)<br>**Medals:** Bronze **1,400** · Silver **2,700** · Gold **3,600** |
-| <a href="https://decoyindia.github.io/Arcade-Fox/index.html"><img src="assets/art/candy-drop.svg" alt="Candy Drop procedural card art" width="190"></a> | [**Candy Drop**](https://decoyindia.github.io/Arcade-Fox/index.html) · *Original arcade* (Original, One more try)<br>*Catch the candy. Chase the combo.* — The original 2024 confection run that launched the entire 100-game collection.<br>**Controls:** **Mouse / Touch / Arrows** (`←` or `→`)<br>**Medals:** Bronze **1,000** · Silver **3,000** · Gold **6,000** |
-
----
-
-## V · Engineering as Moving Art
-
-Arcade Fox keeps its entire runtime inside two small, dependency-free files—`assets/core.js` and `assets/arcade.js`—paired with standalone `games/<slug>/game.js` modules and a Kotlin WebView shell for offline Android:
-
-<p align="center">
-  <img src="assets/brand/architecture-machine.gif" alt="Runtime Apparatus: Mulberry32 00:00 UTC Sync, 960x600 Focus Crop and cancelInput Safety, Web Audio Oscillators, and Offline Android WebViewAssetLoader" width="920">
-</p>
-
-| System Layer | Implementation Fact | Why It Matters |
-| :--- | :--- | :--- |
-| **Canonical Stage** | `960 × 600` logical Canvas2D (`DPR ≤ 2`) with `focus: [x, y, w, h]` board zoom | Zero layout drift from `390px` mobile viewports up to 4K monitors; crisp zoomed puzzle boards. |
-| **Deterministic PRNG** | `Mulberry32` seeded via 32-bit `FNV-1a` hash (`dailyGame` rolls at `00:00 UTC`) | Everyone shares the exact same daily challenge seed worldwide without a backend server. |
-| **Procedural Audio** | Web Audio oscillators (`sine`, `triangle`, `sawtooth` across 6 runtime profiles; `square` in Candy Drop) | Zero audio asset downloads; frequency scales dynamically with combo streaks. |
-| **Input & Phone Play** | Enters full-screen phone play when starting a run on touch; dynamic stick/cross/action pad; **tilt** (12 games) & **swipe** (2 games); `cancelInput()` | Off-edge drags and tab switches cleanly discard charged shots; desktop clicks preserve page layout. |
-| **Local Persistence** | `localStorage` key `arcade-fox-v1` (migrates `candy-arcade-v1`) with in-memory fallback | Tracks best scores, 3-tier Bronze/Silver/Gold medals, plays, favorites, and tilt/haptic toggles privately. |
-| **Offline Android APK** | `com.decoyindia.arcadefox` using `WebViewAssetLoader` (`305` bundled assets + `catalog.json`, no `INTERNET` permission) | `MainActivity.shouldInterceptRequest()` returns `403` to non-bundled requests while `LinkPolicy` routes external links out; hardware Back pauses phone play cleanly. |
-
-### Progression, Daily Seed & Interactive Portal
-
-* **Three-Tier Medals:** Every game defines `medals: [bronze, silver, gold]` thresholds recorded locally alongside runs played and explored counts (`0/100`).
-* **UTC Midnight Daily Pick:** `dailyGame(dayKey())` deterministically selects one game per UTC day with a shared seeded run (`?mode=daily`).
-* **Companion Sound & PRNG Portal:** Open the live [Sound & PRNG Portal](https://decoyindia.github.io/Arcade-Fox/portal.html) ([source](portal.html)) to audition the Web Audio synthesizer profiles, inspect FNV-1a/Mulberry32 hashes, draw a random cabinet, or enter the Konami sequence (`↑ ↑ ↓ ↓ ← → ← → B A`).
-* **Headless Test Harness:** Append `?test=1` to any game URL to expose `window.__arcade` (`start`, `step`, `inspect`, `state`, `held`) for deterministic frame-stepping and CI verification.
-
----
-
-## VI · Complete 100-Cabinet Floor Directory
-
-Every single one of the **100 games** is listed below by wing. Expand any wing below to inspect categories, hooks, session lengths, and direct launch links:
-
-<a id="wing-action"></a>
-
 <details>
-<summary><strong>Action Sector — 19 Cabinets</strong> · <sub>Parry arcs, 3-frame hit-stop freeze, directional dashes, and momentum recoil.</sub></summary>
+<summary>Static exhibition plate &amp; technical placard — Prism Breaker</summary>
 
-| Title | Category | Hook | Session | Play |
-| :--- | :--- | :--- | :---: | :--- |
-| **Neon Dojo** | `Fighting` | Read the rival. Land the counter. | 1–3 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/neon-dojo/index.html) |
-| **Skybound** | `Platformer` | Leap the rooftops. Keep your flow. | 1 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/skybound/index.html) |
-| **Starfall** | `Space shooter` | A small ship. A very big mission. | 2–3 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/starfall/index.html) |
-| **Dungeon Lantern** | `Melee adventure` | Five keys. A guardian. A little courage. | 1–3 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/dungeon-lantern/index.html) |
-| **Tether Twins** | `Linked-body navigation` | Two little worlds. One way through. | 1 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/tether-twins/index.html) |
-| **Echo Dodge** | `Memory-path survival` | Leave your past a little room. | 1 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/echo-dodge/index.html) |
-| **Spark Sweep** | `Area claiming` | Bring empty space into the light. | 1–2 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/spark-sweep/index.html) |
-| **Gravity Shift** | `Gravity runner` | The floor is a choice. Find your landing. | 1 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/gravity-shift/index.html) |
-| **Treasure Diver** | `Exploration` | Find something worth bringing home. | 1–3 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/treasure-diver/index.html) |
-| **Paper Flight** | `Gliding` | Fold some courage. Ride the air. | 1 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/paper-flight/index.html) |
-| **Rocket Landing** | `Lunar lander` | A quiet moon. Three soft arrivals. | 1–3 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/rocket-landing/index.html) |
-| **Harbor Rescue** | `Boat rescue` | Follow the current. Bring everyone home. | 1–3 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/harbor-rescue/index.html) |
-| **Prism Breaker** | `Brick breaker` | Find your angle. Break a little brighter. | 1–3 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/prism-breaker/index.html) |
-| **Serpent Garden** | `Snake` | A growing appetite. A thoughtful route. | 1–3 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/serpent-garden/index.html) |
-| **Meteor Drift** | `Asteroid survival` | Trust your thrusters. Find clear skies. | 1–3 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/meteor-drift/index.html) |
-| **Lava Lift** | `Vertical platformer` | Keep a little sky above you. | 1–2 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/lava-lift/index.html) |
-| **Ghost Lantern** | `Maze chase` | Carry a little light. Bring it home. | 1–3 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/ghost-lantern/index.html) |
-| **Shield Spin** | `Radial defense` | Keep a little star alive. | 1–2 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/shield-spin/index.html) |
-| **Blade Bloom** | `Fruit slicing` | A bright harvest. One sweeping gesture. | 1 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/blade-bloom/index.html) |
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/exhibit-prism-breaker-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/brand/exhibit-prism-breaker-light.png">
+  <img src="assets/brand/exhibit-prism-breaker-dark.png" alt="Prism Breaker static museum placard alongside unedited 960x600 Canvas2D stage capture" width="920">
+</picture>
+</p>
+
+**Exhibit I · Cat. 066 · Action.** `games/prism-breaker/game.js` · Four prism formations, 3-substep collision per `1/60s` frame, wide-paddle and floor-shield drops, Bronze **1,500** · Silver **4,000** · Gold **7,500**.
 
 </details>
 
-<a id="wing-racing"></a>
+> *“One paddle, four formations, and a quiet study in rebound geometry. Edge contact trades predictable center returns for sharp diagonal incisions across two-hit prisms.”*
+
+- **Cabinet & Hook:** [Prism Breaker](https://decoyindia.github.io/Arcade-Fox/games/prism-breaker/index.html) — *Find your angle. Break a little brighter.* (1–3 min)
+- **Simulation Specs:** Four prism formations under a 3-ball / 180-second limit; three continuous collision substeps per `1/60s` step; wide-paddle (`12s`) and single-use floor-shield drops; opt-in tilt-to-steer on mobile.
+- **Controls & Medals:** **←** (`←` / `A`) · **→** (`→` / `D`) · **Launch** (`Space`) · Bronze **1,500** · Silver **4,000** · Gold **7,500**
+
+### Exhibit II · [Sunset Sprint](https://decoyindia.github.io/Arcade-Fox/games/sunset-sprint/index.html) *(Cat. 002 · Racing · Racing)*
+
+<p align="center">
+  <a href="https://decoyindia.github.io/Arcade-Fox/games/sunset-sprint/index.html">
+    <img src="assets/brand/exhibit-sunset-sprint.gif" alt="Exhibit II: Sunset Sprint live 960x600 Canvas2D capture showing projected coastal highway, traffic slipstream drafting, and 1.5 km checkpoint gates" width="920">
+  </a>
+</p>
 
 <details>
-<summary><strong>Velocity Raceway — 5 Cabinets</strong> · <sub>Perspective apex lines, counter-steer slip angles, and slipstream acceleration.</sub></summary>
+<summary>Static exhibition plate &amp; technical placard — Sunset Sprint</summary>
 
-| Title | Category | Hook | Session | Play |
-| :--- | :--- | :--- | :---: | :--- |
-| **Sunset Sprint** | `Racing` | Chase the horizon. Beat the clock. | 1–2 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/sunset-sprint/index.html) |
-| **Drift Circuit** | `Drift racing` | Find the line. Let the rear tires follow. | 1–2 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/drift-circuit/index.html) |
-| **Rally Courier** | `Bicycle delivery` | Five parcels and a city of useful shortcuts. | 1–2 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/rally-courier/index.html) |
-| **Downhill Dash** | `Ski racing` | Carve forty gates through a mountain morning. | 1–2 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/downhill-dash/index.html) |
-| **Sail Sprint** | `Sailing` | Six buoys and a breeze that rewards good lines. | 1–2 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/sail-sprint/index.html) |
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/exhibit-sunset-sprint-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/brand/exhibit-sunset-sprint-light.png">
+  <img src="assets/brand/exhibit-sunset-sprint-dark.png" alt="Sunset Sprint static museum placard alongside unedited 960x600 Canvas2D coastal highway capture" width="920">
+</picture>
+</p>
+
+**Exhibit II · Cat. 002 · Racing.** `games/sunset-sprint/game.js` · `6.0 km` coastal course, `1.5 km` checkpoint gates (`+26s`, `+10%` integrity, `+20` boost), slipstream drafting, tilt-to-steer + thumb pad, Bronze **1,000** · Silver **2,400** · Gold **3,500**.
 
 </details>
 
-<a id="wing-sports"></a>
+> *“Six kilometres of projected coastal highway, three checkpoint gates, and slipstream boost harvested directly from the wake of oncoming traffic.”*
+
+- **Cabinet & Hook:** [Sunset Sprint](https://decoyindia.github.io/Arcade-Fox/games/sunset-sprint/index.html) — *Chase the horizon. Beat the clock.* (1–2 min)
+- **Simulation Specs:** `6.0 km` horizon run with `1.5 km` checkpoint gates restoring `+26s` clock, `+10%` car integrity, and `+20` boost; close-pass bonuses (`+170`); opt-in **tilt-to-steer** paired with right-thumb throttle & boost pad on phones.
+- **Controls & Medals:** **←** (`←` / `A`) · **→** (`→` / `D`) · **Brake** (`↓` / `S`) · **Gas** (`↑` / `W`) · **Boost** (`Space` / `Shift`) · Bronze **1,000** · Silver **2,400** · Gold **3,500**
+
+### Exhibit III · [Orbit Guard](https://decoyindia.github.io/Arcade-Fox/games/orbit-guard/index.html) *(Cat. 004 · Strategy · Strategy)*
+
+<p align="center">
+  <a href="https://decoyindia.github.io/Arcade-Fox/games/orbit-guard/index.html">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/exhibit-orbit-guard-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/brand/exhibit-orbit-guard-light.png">
+  <img src="assets/brand/exhibit-orbit-guard-dark.png" alt="Exhibit III: Orbit Guard live 960x600 Canvas2D capture showing eight hexagonal build pads, Pulse Frost and Nova turrets, and serpentine reactor defense path" width="920">
+</picture>
+  </a>
+</p>
+
+> *“Eight tactical build pads overlooking one serpentine choke. Pulse delivers focused fire, Frost slows the cluster, and Nova clears the bend.”*
+
+- **Cabinet & Hook:** [Orbit Guard](https://decoyindia.github.io/Arcade-Fox/games/orbit-guard/index.html) — *Build smart. Hold the final wave.* (3–5 min)
+- **Simulation Specs:** Eight escalating waves culminating in a wave-8 carrier boss; `Pulse` (`90`), `Frost` (`125`), and `Nova` (`155`) turrets across eight hex pads with 3-tier upgrades (`75 × level`) and `70%` credit recycling.
+- **Controls & Medals:** **← Pad** (`←` / `A`) · **Pad →** (`→` / `D`) · **Type** (`T`) · **Build** (`B` / `Space`) · **Upgrade** (`U`) · **Sell** (`X`) · **Launch** (`N`) · Bronze **2,500** · Silver **6,500** · Gold **10,000**
+
+### Curatorial Notes — *Three Companion Disciplines*
+
+- **[Merge Lab](https://decoyindia.github.io/Arcade-Fox/games/merge-lab/index.html)** *(Puzzle · Focus Crop `[220, 44, 520, 520]`)* — Warm archival-paper `2048` synthesis featuring a cached random spawn tape so one bounded undo (`U` / `Z`) replays deterministically (Bronze **1,200** · Silver **4,000** · Gold **12,000**).
+- **[Neon Dojo](https://decoyindia.github.io/Arcade-Fox/games/neon-dojo/index.html)** *(Action · Fighting)* — Three-bout rooftop ladder (`Red Fox`, `Iron Moth`, `Violet Ghost`) built around stamina economy, `0.19s` perfect-parry windows, guard-breaking kicks, and sweep jumps (Bronze **1,000** · Silver **3,000** · Gold **5,000**).
+- **[Boomerang Bay](https://decoyindia.github.io/Arcade-Fox/games/boomerang-bay/index.html)** *(Timing · Returning Throws)* — Five three-target arrangements where clockwise aerodynamic throws must thread targets `1 → 2 → 3` before snapping back into the `76 px` hand-catch ring (Bronze **900** · Silver **2,400** · Gold **4,000**).
+
+---
+
+## III. Cultural Chapters — *Eight Disciplines of Play & Complete Catalogue*
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/chapters-plate-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/brand/chapters-plate-light.png">
+  <img src="assets/brand/chapters-plate-dark.png" alt="Plate III: Eight Cultural Chapters indexing all 100 Arcade Fox cabinets across Quiet Logic (30), Kinetic Reflex (19), Rules of the Pitch (13), Systems Under Pressure (12), The Single Beat (12), Felt and Wood (8), Horizon and Line (5), and Origin (1)" width="920">
+</picture>
+</p>
+
+Rather than sorting **100 titles** as a generic genre grid, Arcade Fox organizes its floor into eight disciplines of tempo, calculation, and physical poise. Expand any chapter ledger below to launch any individual cabinet directly.
+
+<a id="chapter-quiet-logic"></a>
+
+### I. Quiet Logic — *Puzzle Wing · 30 Cabinets*
+
+Spatial deduction, symmetry constraints, number lattices, and single-undo experiments. 27 of these 30 boards include enlarged `focus` crop coordinates so dense grids fill mobile screens cleanly.
 
 <details>
-<summary><strong>Champions Arena — 13 Cabinets</strong> · <sub>Parabolic ballistics, two-wall bank reflections, and surface-friction deceleration.</sub></summary>
+<summary><strong>Catalogue Ledger · Quiet Logic (30 Cabinets)</strong></summary>
 
-| Title | Category | Hook | Session | Play |
-| :--- | :--- | :--- | :---: | :--- |
-| **Pocket Striker** | `Football` | One pitch. Every touch matters. | 75-second match | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/pocket-striker/index.html) |
-| **Mini Golf Club** | `Physics` | Six holes. One perfect little round. | 4–6 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/mini-golf-club/index.html) |
-| **Volley Vista** | `Beach volleyball` | Meet the ball high. Make the beach yours. | 1–2 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/volley-vista/index.html) |
-| **Sprint Start** | `Athletics` | Wait for the gun. Run on rhythm. | 15–30 sec | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/sprint-start/index.html) |
-| **Pool Parlor** | `Cue sports` | Six balls and twelve shots to clear the table. | 1–3 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/pool-parlor/index.html) |
-| **Penalty Keeper** | `Goalkeeping` | Read the shot. Commit to the dive. Own the goal. | 1 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/penalty-keeper/index.html) |
-| **Rooftop Rally** | `Table tennis` | Find the paddle edge. Make the rooftop yours. | 1–3 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/rooftop-rally/index.html) |
-| **Hoops Minute** | `Basketball` | One minute. A drifting rim. Find your arc. | 1 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/hoops-minute/index.html) |
-| **Pocket Bowler** | `Bowling` | Read the oil. Pick up the spare. Chase 300. | 2–4 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/pocket-bowler/index.html) |
-| **Home Run Hero** | `Baseball` | Twelve pitches, one perfect moment to swing. | 1 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/home-run-hero/index.html) |
-| **Wicket Rush** | `Cricket` | Find the gap and chase 36 in two overs. | 1–2 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/wicket-rush/index.html) |
-| **Archery Grove** | `Archery` | Ten arrows. Read the breeze, trust your aim. | 1–3 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/archery-grove/index.html) |
-| **Curling Cove** | `Curling` | Three ends. Place, protect, and own the button. | 2–4 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/curling-cove/index.html) |
-
-</details>
-
-<a id="wing-strategy"></a>
-
-<details>
-<summary><strong>Tactical Command — 12 Cabinets</strong> · <sub>Hexagonal pulse propagation, turret tracking sweeps, and grid resource flow.</sub></summary>
-
-| Title | Category | Hook | Session | Play |
-| :--- | :--- | :--- | :---: | :--- |
-| **Orbit Guard** | `Strategy` | Build smart. Hold the final wave. | 3–5 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/orbit-guard/index.html) |
-| **Harbor Master** | `Traffic routing` | Draw safe sea lanes. Bring sixteen ships home. | 1–2 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/harbor-master/index.html) |
-| **Snowball Siege** | `Ballistic artillery` | Read the breeze. Find your arc. | 1–3 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/snowball-siege/index.html) |
-| **City Blocks** | `City planning` | Build a neighborhood that works together. | 2–4 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/city-blocks/index.html) |
-| **Power Grid** | `Utility management` | Six districts. One grid. Keep the city glowing. | 2–4 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/power-grid/index.html) |
-| **Ant Colony** | `Colony logistics` | Every ant has a job. Every raid needs a plan. | 2–4 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/ant-colony/index.html) |
-| **Weather Station** | `Forecast strategy` | Read tomorrow’s sky. Protect the village. | 2–4 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/weather-station/index.html) |
-| **Train Yard** | `Railway dispatch` | Three switches. Eighteen trains. Keep it moving. | 1–2 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/train-yard/index.html) |
-| **Reef Keeper** | `Ecosystem strategy` | Sixteen days to give a reef its future. | 2–4 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/reef-keeper/index.html) |
-| **Tidal Tactics** | `Naval strategy` | Find the fleet beneath the silence. | 2–4 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/tidal-tactics/index.html) |
-| **Orchard Keeper** | `Farm management` | Nine plots and two minutes to grow a good season. | 2 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/orchard-keeper/index.html) |
-| **Colony Balance** | `Colony management` | Twenty decisions. A whole colony depends on you. | 3–5 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/colony-balance/index.html) |
-
-</details>
-
-<a id="wing-puzzle"></a>
-
-<details>
-<summary><strong>Logic Sanctum — 30 Cabinets</strong> · <sub>Sliding tile merges, rotating laser reflections, and provable topological paths.</sub></summary>
-
-| Title | Category | Hook | Session | Play |
+| Cabinet | Discipline | Curatorial Note | Session | Play |
 | :--- | :--- | :--- | :---: | :--- |
 | **Merge Lab** | `Number puzzle` | Make room for your next big idea. | At your pace | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/merge-lab/index.html) |
 | **Sum Cross** | `Mini Kakuro` | A satisfying crossing of little sums. | 4–7 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/sum-cross/index.html) |
@@ -259,30 +195,102 @@ Every single one of the **100 games** is listed below by wing. Expand any wing b
 
 </details>
 
-<a id="wing-tabletop"></a>
+<a id="chapter-kinetic-reflex"></a>
+
+### II. Kinetic Reflex — *Action Wing · 19 Cabinets*
+
+Rebound geometry, rooftop counter-parries, radial shields, and cosmic formations where frame-tight input windows reward composure under velocity.
 
 <details>
-<summary><strong>Parlor & Tabletop — 8 Cabinets</strong> · <sub>3D foreshortened disc flips, domino cascades, and edge-freedom matching.</sub></summary>
+<summary><strong>Catalogue Ledger · Kinetic Reflex (19 Cabinets)</strong></summary>
 
-| Title | Category | Hook | Session | Play |
+| Cabinet | Discipline | Curatorial Note | Session | Play |
 | :--- | :--- | :--- | :---: | :--- |
-| **Mahjong Meadow** | `Tile solitaire` | Make a little space. Match the edges. | 3–6 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/mahjong-meadow/index.html) |
-| **Ultimate Grid** | `Linked tic-tac-toe` | Small moves. Much bigger questions. | 3–6 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/ultimate-grid/index.html) |
-| **Four in a Row** | `Tabletop` | Build a fork. Connect your four. | 2–4 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/four-in-row/index.html) |
-| **Reversi Room** | `Tabletop` | A quiet corner can change everything. | 3–5 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/reversi-room/index.html) |
-| **Royal Checkers** | `Tabletop` | Read the jump beyond the jump. | 3–6 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/royal-checkers/index.html) |
-| **Dice District** | `Dice strategy` | Five dice. Thirteen good decisions. | 3–5 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/dice-district/index.html) |
-| **Domino Trail** | `Tabletop` | Follow the numbers. Clear your hand. | 2–5 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/domino-trail/index.html) |
-| **Pinball Grove** | `Pinball` | Five flowers. One more ball. | 1–3 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/pinball-grove/index.html) |
+| **Neon Dojo** | `Fighting` | Read the rival. Land the counter. | 1–3 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/neon-dojo/index.html) |
+| **Skybound** | `Platformer` | Leap the rooftops. Keep your flow. | 1 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/skybound/index.html) |
+| **Starfall** | `Space shooter` | A small ship. A very big mission. | 2–3 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/starfall/index.html) |
+| **Dungeon Lantern** | `Melee adventure` | Five keys. A guardian. A little courage. | 1–3 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/dungeon-lantern/index.html) |
+| **Tether Twins** | `Linked-body navigation` | Two little worlds. One way through. | 1 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/tether-twins/index.html) |
+| **Echo Dodge** | `Memory-path survival` | Leave your past a little room. | 1 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/echo-dodge/index.html) |
+| **Spark Sweep** | `Area claiming` | Bring empty space into the light. | 1–2 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/spark-sweep/index.html) |
+| **Gravity Shift** | `Gravity runner` | The floor is a choice. Find your landing. | 1 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/gravity-shift/index.html) |
+| **Treasure Diver** | `Exploration` | Find something worth bringing home. | 1–3 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/treasure-diver/index.html) |
+| **Paper Flight** | `Gliding` | Fold some courage. Ride the air. | 1 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/paper-flight/index.html) |
+| **Rocket Landing** | `Lunar lander` | A quiet moon. Three soft arrivals. | 1–3 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/rocket-landing/index.html) |
+| **Harbor Rescue** | `Boat rescue` | Follow the current. Bring everyone home. | 1–3 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/harbor-rescue/index.html) |
+| **Prism Breaker** | `Brick breaker` | Find your angle. Break a little brighter. | 1–3 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/prism-breaker/index.html) |
+| **Serpent Garden** | `Snake` | A growing appetite. A thoughtful route. | 1–3 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/serpent-garden/index.html) |
+| **Meteor Drift** | `Asteroid survival` | Trust your thrusters. Find clear skies. | 1–3 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/meteor-drift/index.html) |
+| **Lava Lift** | `Vertical platformer` | Keep a little sky above you. | 1–2 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/lava-lift/index.html) |
+| **Ghost Lantern** | `Maze chase` | Carry a little light. Bring it home. | 1–3 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/ghost-lantern/index.html) |
+| **Shield Spin** | `Radial defense` | Keep a little star alive. | 1–2 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/shield-spin/index.html) |
+| **Blade Bloom** | `Fruit slicing` | A bright harvest. One sweeping gesture. | 1 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/blade-bloom/index.html) |
 
 </details>
 
-<a id="wing-timing"></a>
+<a id="chapter-rules-of-the-pitch"></a>
+
+### III. Rules of the Pitch — *Sports Wing · 13 Cabinets*
+
+Ballistic touch, cue friction, surface-aware putting greens, and seventy-five-second fixtures governed by clean restitution and wind drift.
 
 <details>
-<summary><strong>Rhythm & Reflex — 12 Cabinets</strong> · <sub>Clockwise boomerang return curves, pendulum momentum, and four-rail beat sync.</sub></summary>
+<summary><strong>Catalogue Ledger · Rules of the Pitch (13 Cabinets)</strong></summary>
 
-| Title | Category | Hook | Session | Play |
+| Cabinet | Discipline | Curatorial Note | Session | Play |
+| :--- | :--- | :--- | :---: | :--- |
+| **Pocket Striker** | `Football` | One pitch. Every touch matters. | 75-second match | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/pocket-striker/index.html) |
+| **Mini Golf Club** | `Physics` | Six holes. One perfect little round. | 4–6 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/mini-golf-club/index.html) |
+| **Volley Vista** | `Beach volleyball` | Meet the ball high. Make the beach yours. | 1–2 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/volley-vista/index.html) |
+| **Sprint Start** | `Athletics` | Wait for the gun. Run on rhythm. | 15–30 sec | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/sprint-start/index.html) |
+| **Pool Parlor** | `Cue sports` | Six balls and twelve shots to clear the table. | 1–3 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/pool-parlor/index.html) |
+| **Penalty Keeper** | `Goalkeeping` | Read the shot. Commit to the dive. Own the goal. | 1 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/penalty-keeper/index.html) |
+| **Rooftop Rally** | `Table tennis` | Find the paddle edge. Make the rooftop yours. | 1–3 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/rooftop-rally/index.html) |
+| **Hoops Minute** | `Basketball` | One minute. A drifting rim. Find your arc. | 1 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/hoops-minute/index.html) |
+| **Pocket Bowler** | `Bowling` | Read the oil. Pick up the spare. Chase 300. | 2–4 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/pocket-bowler/index.html) |
+| **Home Run Hero** | `Baseball` | Twelve pitches, one perfect moment to swing. | 1 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/home-run-hero/index.html) |
+| **Wicket Rush** | `Cricket` | Find the gap and chase 36 in two overs. | 1–2 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/wicket-rush/index.html) |
+| **Archery Grove** | `Archery` | Ten arrows. Read the breeze, trust your aim. | 1–3 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/archery-grove/index.html) |
+| **Curling Cove** | `Curling` | Three ends. Place, protect, and own the button. | 2–4 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/curling-cove/index.html) |
+
+</details>
+
+<a id="chapter-systems-under-pressure"></a>
+
+### IV. Systems Under Pressure — *Strategy Wing · 12 Cabinets*
+
+Chokepoint turret economies, sea-lane routing, grid balancing, and multi-turn foresight where every early allocation echoes across later waves.
+
+<details>
+<summary><strong>Catalogue Ledger · Systems Under Pressure (12 Cabinets)</strong></summary>
+
+| Cabinet | Discipline | Curatorial Note | Session | Play |
+| :--- | :--- | :--- | :---: | :--- |
+| **Orbit Guard** | `Strategy` | Build smart. Hold the final wave. | 3–5 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/orbit-guard/index.html) |
+| **Harbor Master** | `Traffic routing` | Draw safe sea lanes. Bring sixteen ships home. | 1–2 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/harbor-master/index.html) |
+| **Snowball Siege** | `Ballistic artillery` | Read the breeze. Find your arc. | 1–3 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/snowball-siege/index.html) |
+| **City Blocks** | `City planning` | Build a neighborhood that works together. | 2–4 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/city-blocks/index.html) |
+| **Power Grid** | `Utility management` | Six districts. One grid. Keep the city glowing. | 2–4 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/power-grid/index.html) |
+| **Ant Colony** | `Colony logistics` | Every ant has a job. Every raid needs a plan. | 2–4 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/ant-colony/index.html) |
+| **Weather Station** | `Forecast strategy` | Read tomorrow’s sky. Protect the village. | 2–4 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/weather-station/index.html) |
+| **Train Yard** | `Railway dispatch` | Three switches. Eighteen trains. Keep it moving. | 1–2 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/train-yard/index.html) |
+| **Reef Keeper** | `Ecosystem strategy` | Sixteen days to give a reef its future. | 2–4 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/reef-keeper/index.html) |
+| **Tidal Tactics** | `Naval strategy` | Find the fleet beneath the silence. | 2–4 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/tidal-tactics/index.html) |
+| **Orchard Keeper** | `Farm management` | Nine plots and two minutes to grow a good season. | 2 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/orchard-keeper/index.html) |
+| **Colony Balance** | `Colony management` | Twenty decisions. A whole colony depends on you. | 3–5 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/colony-balance/index.html) |
+
+</details>
+
+<a id="chapter-the-single-beat"></a>
+
+### V. The Single Beat — *Timing Wing · 12 Cabinets*
+
+Clockwise boomerang returns, pendulum cargo releases, four-rail rhythms, and calm single-gesture windows measured in tenths of a second.
+
+<details>
+<summary><strong>Catalogue Ledger · The Single Beat (12 Cabinets)</strong></summary>
+
+| Cabinet | Discipline | Curatorial Note | Session | Play |
 | :--- | :--- | :--- | :---: | :--- |
 | **Boomerang Bay** | `Returning throws` | Find the curve. Time the return. | 1 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/boomerang-bay/index.html) |
 | **Magnet Miner** | `Swing-hook mining` | Wait for something worthwhile. | 1–3 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/magnet-miner/index.html) |
@@ -299,12 +307,57 @@ Every single one of the **100 games** is listed below by wing. Expand any wing b
 
 </details>
 
-<a id="wing-original"></a>
+<a id="chapter-felt-and-wood"></a>
+
+### VI. Felt & Wood — *Tabletop Wing · 8 Cabinets*
+
+Parlor classics, linked grids, edge-free mahjong tiles, and turn-based duels translated into crisp vector geometry with enlarged tabletop crops.
+
+<details>
+<summary><strong>Catalogue Ledger · Felt & Wood (8 Cabinets)</strong></summary>
+
+| Cabinet | Discipline | Curatorial Note | Session | Play |
+| :--- | :--- | :--- | :---: | :--- |
+| **Mahjong Meadow** | `Tile solitaire` | Make a little space. Match the edges. | 3–6 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/mahjong-meadow/index.html) |
+| **Ultimate Grid** | `Linked tic-tac-toe` | Small moves. Much bigger questions. | 3–6 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/ultimate-grid/index.html) |
+| **Four in a Row** | `Tabletop` | Build a fork. Connect your four. | 2–4 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/four-in-row/index.html) |
+| **Reversi Room** | `Tabletop` | A quiet corner can change everything. | 3–5 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/reversi-room/index.html) |
+| **Royal Checkers** | `Tabletop` | Read the jump beyond the jump. | 3–6 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/royal-checkers/index.html) |
+| **Dice District** | `Dice strategy` | Five dice. Thirteen good decisions. | 3–5 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/dice-district/index.html) |
+| **Domino Trail** | `Tabletop` | Follow the numbers. Clear your hand. | 2–5 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/domino-trail/index.html) |
+| **Pinball Grove** | `Pinball` | Five flowers. One more ball. | 1–3 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/pinball-grove/index.html) |
+
+</details>
+
+<a id="chapter-horizon-and-line"></a>
+
+### VII. Horizon & Line — *Racing Wing · 5 Cabinets*
+
+Projected coastal highways, apex drift lines, alpine slaloms, and wind-driven buoys supporting opt-in tilt steering and thumb-pad throttle.
+
+<details>
+<summary><strong>Catalogue Ledger · Horizon & Line (5 Cabinets)</strong></summary>
+
+| Cabinet | Discipline | Curatorial Note | Session | Play |
+| :--- | :--- | :--- | :---: | :--- |
+| **Sunset Sprint** | `Racing` | Chase the horizon. Beat the clock. | 1–2 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/sunset-sprint/index.html) |
+| **Drift Circuit** | `Drift racing` | Find the line. Let the rear tires follow. | 1–2 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/drift-circuit/index.html) |
+| **Rally Courier** | `Bicycle delivery` | Five parcels and a city of useful shortcuts. | 1–2 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/rally-courier/index.html) |
+| **Downhill Dash** | `Ski racing` | Carve forty gates through a mountain morning. | 1–2 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/downhill-dash/index.html) |
+| **Sail Sprint** | `Sailing` | Six buoys and a breeze that rewards good lines. | 1–2 min | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/games/sail-sprint/index.html) |
+
+</details>
+
+<a id="chapter-origin"></a>
+
+### VIII. Origin — *Candy Drop (2024) · 1 Cabinet*
+
+The standalone full-viewport HTML5 Canvas2D confection run at `index.html`—where a single basket, combo multipliers, and a four-waveform synth launched the entire hundred-cabinet collection.
 
 <details open>
-<summary><strong>The Genesis Vault — 1 Cabinet</strong> · <sub>The 2024 founding classic: falling sweets, ticking bombs, and combo streaks.</sub></summary>
+<summary><strong>Catalogue Ledger · Origin (1 Cabinet)</strong></summary>
 
-| Title | Category | Hook | Session | Play |
+| Cabinet | Discipline | Curatorial Note | Session | Play |
 | :--- | :--- | :--- | :---: | :--- |
 | **Candy Drop** | `Original arcade` | Catch the candy. Chase the combo. | One more try | [Launch ↗](https://decoyindia.github.io/Arcade-Fox/index.html) |
 
@@ -312,46 +365,69 @@ Every single one of the **100 games** is listed below by wing. Expand any wing b
 
 ---
 
-## VII · Quickstart & Verification
+## IV. Systems of Play & Engine
 
-Arcade Fox requires zero build steps to play locally—open `arcade.html` directly in a browser, or run the built-in Node 22+ dev server and test suites:
+<p align="center">
+  <img src="assets/brand/systems-aperture.gif" alt="Plate IV: Systems of Play and Engine Cartography showing 960x600 canonical stage, 35 focus crops, FNV-1a and Mulberry32 daily seed pipeline, 6 Web Audio oscillators, and offline Android WebViewAssetLoader" width="920">
+</p>
 
-```bash
-# Serve locally at http://127.0.0.1:8321/arcade.html (zero runtime dependencies)
-npm start
+<details>
+<summary>Static exhibition plate &amp; frame notes — Engine Cartography</summary>
 
-# Run Node unit, determinism, and game-contract tests
-npm test
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/systems-plate-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/brand/systems-plate-light.png">
+  <img src="assets/brand/systems-plate-dark.png" alt="Systems of Play and Engine Cartography static schematic plate covering canonical 960x600 stage, deterministic PRNG, Web Audio oscillators, and Android shell" width="920">
+</picture>
+</p>
 
-# Verify README, docs, catalog coverage (100/100), HTML tags, and brand assets
-node scripts/verify-all.cjs
+**Plate IV · Engine Cartography.** Canonical `960×600` stage (`DPR ≤ 2`) with `35` focus crops, `FNV-1a` + `Mulberry32` `00:00 UTC` daily seed rotation, `6` Web Audio oscillator profiles, `12` tilt + `2` swipe profiles, `arcade-fox-v1` local persistence, and `com.decoyindia.arcadefox` offline Android shell.
 
-# Run Playwright browser smoke & touch-ergonomics tests (optional)
-npm run test:browser
-```
+</details>
 
-To regenerate the README and brand/motion assets from source:
+The shared browser engine lives inside two dependency-free files—`assets/core.js` and `assets/arcade.js`—so every modular cabinet shares deterministic timing, audio synthesis, touch ergonomics, and testability without bundling a third-party runtime.
 
-```bash
-node scripts/generate-brand-assets.cjs       # Rebuild pure vector SVGs & sync docs/assets
-node scripts/generate-brand-assets.cjs --all # Full Chromium + FFmpeg motion render
-node scripts/generate-epic-readme.cjs        # Rebuild README.md from assets/core.js
-```
+- **Canonical `960×600` Stage & Focus Crops:** Every mounted cabinet renders into a logical `960×600` Canvas2D plane (`DPR ≤ 2`) with pure `draw(ctx)` separation and `cancelInput()` safety on pause, window blur, or zoom toggle. **35** dense board games declare `focus: [x, y, w, h]` viewport crops for small screens. Appending `?test=1` exposes `window.__arcade` (`start`, `state`, `inspect`, `step` in fixed `1/60s` substeps, `pause`, `resume`, `held`).
+- **Deterministic `FNV-1a` + `Mulberry32` Daily Pick:** `hash(text)` (32-bit FNV-1a) seeds `random(seed)` (Mulberry32) using `Math.imul` and unsigned shifts so runs remain identical across V8, SpiderMonkey, JavaScriptCore, and Node.js. At `00:00 UTC`, `dailyGame(dayKey())` rotates deterministically across the **99** modular cabinets (`?mode=daily`).
+- **Zero-Byte Web Audio Oscillators:** `assets/arcade.js` synthesizes **6** pitch-scaled acoustic profiles directly through `AudioContext` (`hit`, `good`, `bad`, `win`, `click`, `shoot` across `triangle`, `sine`, and `sawtooth` waves), while *Candy Drop* runs its own 4-waveform synth adding `square` on missed candies.
+- **Phone Play, Tilt & Swipe Ergonomics:** Starting a run via touch (`pointer: coarse`) opens full-screen phone play with an 8-way thumb stick or cross, right-thumb action buttons, and Vibration API haptics; mouse starts keep the standard page layout. `TOUCH` in `assets/core.js` tunes **12 tilt games** (**8** `steer`, **4** `roll`) and **2 swipe games** (`serpent-garden`, `crate-escape`).
+- **Local Persistence & Companion Portal:** Progress saves privately under `localStorage` key `arcade-fox-v1` (performing a one-way read migration from `candy-arcade-v1` with an in-memory fallback when storage is blocked), separating classic and daily medals. The [Sound & PRNG Portal](https://decoyindia.github.io/Arcade-Fox/portal.html) (`portal.html`) provides live oscillator auditioning, an `FNV-1a` / `Mulberry32` inspector, Lucky Cabinet draws, a CRT scanline toggle, and the classic Konami sequence (`↑ ↑ ↓ ↓ ← → ← → B A`).
 
 ---
 
-## Documentation & License
+## V. Availability, Android Edition & Verification
 
-* [docs/ABOUT.md](docs/ABOUT.md) — Origin story, zero-dependency design philosophy, and 30-year web artifact architecture.
-* [docs/game-api.md](docs/game-api.md) — Developer contract for `Arcade.mount`, `focus` crops, phone play profiles, and `?test=1` automation.
-* [docs/REPO_METADATA.md](docs/REPO_METADATA.md) — Brand pillars, design rules, and wing color tokens.
-* [portal.html](https://decoyindia.github.io/Arcade-Fox/portal.html) ([source](portal.html)) — Interactive Web Audio soundboard, PRNG explorer, and lucky cabinet launcher.
-* Released under the [MIT License](LICENSE).
+- **Open Web & Local `file://` Play:** Requires zero build steps or server dependencies. Open `arcade.html` or `index.html` directly from disk over `file://`, or launch the hosted collection on [GitHub Pages](https://decoyindia.github.io/Arcade-Fox/arcade.html).
+- **Offline Android Shell (`com.decoyindia.arcadefox`):** `android/` wraps the web hub in Kotlin (`MainActivity.kt` + `LinkPolicy.kt`, `minSdk 26 / targetSdk 36`, `versionCode 1`, `versionName 1.0.0`) with **zero `INTERNET` permission** (`VIBRATE` only). Gradle’s `prepareArcadeAssets` task bundles **305 source assets** (`arcade.html`, `index.html`, `5` shared files under `assets/`, `99` `games/*/index.html`, `99` `games/*/game.js`, and `100` `assets/art/*.svg`) plus a generated `catalog.json` integrity manifest served via `WebViewAssetLoader`. Non-bundled requests receive `403` from `shouldInterceptRequest()`, external links route to system intents via `LinkPolicy`, hardware Back pauses phone play cleanly, and `onRenderProcessGone` recreates the WebView.
+- **Android Verification & Truthful Caveats:** The instrumented suite (`AllGamesTest` + `AppShellTest`) passed **105/105** checks on an API 36 emulator (`PROGRESS.md`, `production/android-ledger.json`). Three honest caveats remain open: real physical-device playthroughs (`playthrough` and `quality_review` fields in `production/android-ledger.json`) are still pending; the published [v1.0.0 Release APK](https://github.com/DecoyINDIA/Arcade-Fox/releases) (`CandyArcade-1.0.0-android-universal-signed.apk`) predates the `com.decoyindia.arcadefox` package rename; and *Candy Drop* (`index.html`) does not yet share the `assets/arcade.js` phone-play thumb-pad overlay.
+
+### Local Reproduction & Verification Commands
+
+- `npm start` — Serve locally at `http://127.0.0.1:8321/arcade.html` with zero runtime dependencies.
+- `npm test` — Run the pure Node.js unit, determinism, storage, and game-contract suites.
+- `node scripts/verify-all.cjs` — Audit links, 100/100 catalog coverage, balanced HTML tags, and brand assets.
+- `node scripts/generate-brand-assets.cjs --all` — Re-render all Chromium + FFmpeg motion GIFs, `@2x` light/dark PNG plates, and SVGs, and sync `docs/assets/`.
+- `node scripts/generate-epic-readme.cjs` — Deterministically rebuild `README.md` from `assets/core.js` and `games/*/game.js`.
+- `npm run test:browser` — Optional Playwright browser & touch-ergonomics smoke suite.
+
+### Further Documentation
+
+- [docs/ABOUT.md](docs/ABOUT.md) — Origin narrative, zero-dependency design manifesto, and 30-year web artifact architecture.
+- [docs/game-api.md](docs/game-api.md) — Runtime contract for `Arcade.mount`, `focus` crops, phone-play profiles, and `?test=1` automation.
+- [docs/REPO_METADATA.md](docs/REPO_METADATA.md) — Brand pillars, wing color tokens, and repository discovery metadata.
+- [portal.html](https://decoyindia.github.io/Arcade-Fox/portal.html) ([local source](portal.html)) — Interactive Web Audio synthesizer, PRNG inspector, and cabinet randomizer.
+
+---
+
+## VI. Epilogue
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/closing-signature-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/brand/closing-signature-light.svg">
-    <img src="assets/brand/closing-signature-dark.svg" alt="Arcade Fox — One hundred worlds. Zero dependencies. Always one more try." width="920">
-  </picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/closing-signature-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/brand/closing-signature-light.svg">
+  <img src="assets/brand/closing-signature-dark.svg" alt="Arcade Fox Black Label Closing Colophon — One hundred worlds. Zero dependencies. Always one more try." width="920">
+</picture>
 </p>
+
+<p align="center"><sub>Black Label Art Edition · Released under the <a href="LICENSE">MIT License</a> · 100 playable cabinets on pure HTML5 Canvas2D &amp; Web Audio.</sub></p>
