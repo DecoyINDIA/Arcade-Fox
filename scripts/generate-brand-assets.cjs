@@ -1,118 +1,97 @@
 'use strict';
 
 /**
- * Reproducible brand & motion generator for Arcade Fox — Black Label Art Edition.
- * Pure Node.js + Playwright + HTML/CSS/Canvas2D + ffmpeg (zero Python/Pillow dependency).
- *
- * Usage:
- *   node scripts/generate-brand-assets.cjs          # regenerate SVGs & sync assets/brand -> docs/assets
- *   node scripts/generate-brand-assets.cjs --all    # full Chromium + ffmpeg render of all GIFs, @2x PNG plates & SVGs + sync
+ * Main generator script for all Arcade Fox brand and motion assets.
+ * Outputs crisp SVG and optimized GIF assets to assets/brand/ and docs/assets/.
  */
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { execFileSync } = require('node:child_process');
+
+const {
+  buildArcadeCabinetSvg,
+  buildArcadeFoxBannerSvg,
+  buildSocialPreviewSvg,
+  generateArcadeCabinetGif
+} = require('./brand-builder/build-banners.cjs');
+
+const {
+  mascotData,
+  buildMascotCardSvg,
+  buildMascotsLineupSvg
+} = require('./brand-builder/build-mascots.cjs');
+
+const {
+  buildInsertCoinSvg,
+  generateInsertCoinGif,
+  buildArcadeTicketSvg,
+  buildHallOfFameSvg,
+  buildKonamiCheatCardSvg
+} = require('./brand-builder/build-arcade-props.cjs');
+
+const {
+  badgesData,
+  buildSingleBadgeSvg,
+  buildAchievementBadgesRackSvg
+} = require('./brand-builder/build-badges.cjs');
 
 const rootDir = path.resolve(__dirname, '..');
 const brandDir = path.join(rootDir, 'assets', 'brand');
 const docsAssetsDir = path.join(rootDir, 'docs', 'assets');
 
-const BRAND_FILES = [
-  // 4 Animated GIFs
-  'hero-exhibition.gif',
-  'exhibit-prism-breaker.gif',
-  'exhibit-sunset-sprint.gif',
-  'systems-aperture.gif',
-  // 7 Static <picture> Light/Dark @2x PNG Pairs (14 files)
-  'hero-poster-dark.png',
-  'hero-poster-light.png',
-  'provenance-plate-dark.png',
-  'provenance-plate-light.png',
-  'chapters-plate-dark.png',
-  'chapters-plate-light.png',
-  'exhibit-prism-breaker-dark.png',
-  'exhibit-prism-breaker-light.png',
-  'exhibit-sunset-sprint-dark.png',
-  'exhibit-sunset-sprint-light.png',
-  'exhibit-orbit-guard-dark.png',
-  'exhibit-orbit-guard-light.png',
-  'systems-plate-dark.png',
-  'systems-plate-light.png',
-  // 3 Pure SVGs
-  'closing-signature-dark.svg',
-  'closing-signature-light.svg',
-  'social-preview.svg'
-];
+// Ensure directories exist
+fs.mkdirSync(brandDir, { recursive: true });
+fs.mkdirSync(docsAssetsDir, { recursive: true });
 
-const BUDGETS = {
-  '.gif': 600 * 1024,
-  '.png': 250 * 1024,
-  '.svg': 40 * 1024
-};
-const TOTAL_BUDGET = 3 * 1024 * 1024; // 3.0 MiB (3,145,728 bytes)
+console.log('🎮 Generating Arcade Fox brand & motion assets...');
 
-function pruneSuperseded(dir) {
-  if (!fs.existsSync(dir)) return;
-  const keep = new Set(BRAND_FILES);
-  for (const entry of fs.readdirSync(dir)) {
-    if (!keep.has(entry)) {
-      fs.rmSync(path.join(dir, entry), { recursive: true, force: true });
-      console.log(`  ✕ Removed superseded ${path.relative(rootDir, path.join(dir, entry))}`);
-    }
-  }
-}
+const generatedFiles = [];
 
-async function main() {
-  fs.mkdirSync(brandDir, { recursive: true });
-  fs.mkdirSync(docsAssetsDir, { recursive: true });
+function saveAsset(filename, content) {
+  const brandPath = path.join(brandDir, filename);
+  const docsPath = path.join(docsAssetsDir, filename);
 
-  if (process.argv.includes('--all')) {
-    for (const script of [
-      'render-hero.cjs',
-      'render-provenance-chapters.cjs',
-      'render-exhibits.cjs',
-      'render-systems.cjs'
-    ]) {
-      console.log(`▶ Running motion-studio/${script}...`);
-      execFileSync(process.execPath, [path.join(__dirname, 'motion-studio', script)], { stdio: 'inherit' });
-    }
-  }
+  fs.writeFileSync(brandPath, content);
+  fs.writeFileSync(docsPath, content);
 
-  console.log('▶ Generating pure vector SVGs...');
-  execFileSync(process.execPath, [path.join(__dirname, 'motion-studio', 'render-vectors.cjs')], { stdio: 'inherit' });
-
-  pruneSuperseded(brandDir);
-  pruneSuperseded(docsAssetsDir);
-
-  let totalBytes = 0;
-  for (const file of BRAND_FILES) {
-    const src = path.join(brandDir, file);
-    const dst = path.join(docsAssetsDir, file);
-    if (!fs.existsSync(src)) {
-      throw new Error(`Missing brand asset ${src}. Run with --all to render all motion GIFs and static plates.`);
-    }
-    const size = fs.statSync(src).size;
-    totalBytes += size;
-    const ext = path.extname(file).toLowerCase();
-    const limit = BUDGETS[ext];
-    if (limit && size > limit) {
-      throw new Error(`Budget exceeded for ${file}: ${size} bytes > ${limit} bytes`);
-    }
-    fs.copyFileSync(src, dst);
-  }
-
-  if (totalBytes > TOTAL_BUDGET) {
-    throw new Error(`Total assets/brand/ payload exceeded 3.0 MB: ${totalBytes} bytes > ${TOTAL_BUDGET} bytes`);
-  }
-
-  console.log(`\n✔ Synced ${BRAND_FILES.length} Black Label brand assets to assets/brand/ and docs/assets/ (${(totalBytes / (1024 * 1024)).toFixed(2)} MB / ${totalBytes} B).`);
-}
-
-if (require.main === module) {
-  main().catch(err => {
-    console.error(err.message || err);
-    process.exit(1);
+  const stats = fs.statSync(brandPath);
+  generatedFiles.push({
+    filename,
+    size: stats.size,
+    isBinary: Buffer.isBuffer(content)
   });
+  console.log(`  ✔ ${filename} (${(stats.size / 1024).toFixed(1)} KB)`);
 }
 
-module.exports = { BRAND_FILES, BUDGETS, TOTAL_BUDGET };
+// 1. Hero Banners & Cabinet
+console.log('\n[1/4] Generating Hero Banners & Arcade Cabinet...');
+saveAsset('arcade-cabinet-hero.svg', buildArcadeCabinetSvg());
+saveAsset('arcade-cabinet-hero.gif', generateArcadeCabinetGif());
+saveAsset('arcade-fox-banner.svg', buildArcadeFoxBannerSvg());
+saveAsset('social-preview.svg', buildSocialPreviewSvg());
+
+// 2. Arcade Props
+console.log('\n[2/4] Generating Arcade Props & Ephemera...');
+saveAsset('insert-coin.svg', buildInsertCoinSvg());
+saveAsset('insert-coin.gif', generateInsertCoinGif());
+saveAsset('arcade-ticket.svg', buildArcadeTicketSvg());
+saveAsset('hall-of-fame.svg', buildHallOfFameSvg());
+saveAsset('konami-cheat-card.svg', buildKonamiCheatCardSvg());
+
+// 3. Genre Mascots
+console.log('\n[3/4] Generating 8 Genre Mascots & Lineup...');
+for (const mascot of mascotData) {
+  saveAsset(`mascot-${mascot.id}.svg`, buildMascotCardSvg(mascot));
+}
+saveAsset('mascots-lineup.svg', buildMascotsLineupSvg());
+
+// 4. Retro Achievement Badges
+console.log('\n[4/4] Generating Retro Achievement Badges...');
+for (const badge of badgesData) {
+  saveAsset(`badge-${badge.id}.svg`, buildSingleBadgeSvg(badge));
+}
+saveAsset('achievement-badges.svg', buildAchievementBadgesRackSvg());
+
+console.log('\n✨ All brand assets successfully generated!');
+console.log(`Total unique assets created: ${generatedFiles.length}`);
+console.log(`Saved to both: \n  • ${brandDir}\n  • ${docsAssetsDir}\n`);
